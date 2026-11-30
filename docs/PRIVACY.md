@@ -1,8 +1,8 @@
 # SleepNoise privacy policy
 
-**Status.** Draft for the App Store privacy URL. Do not submit this URL until the three blanks at the end are filled in with a legal name, a contact address, and a retention period for email. The same blanks are still open in [`privacy/index.md`](privacy/index.md), which is the page prepared for GitHub Pages. This document and that one should be updated together.
+**Status.** Draft for the App Store privacy URL. A reply email is deleted within 30 days (30 días). Do not submit this URL until the legal name and the contact address at the end are filled in. Those two blanks are still open in [`privacy/index.md`](privacy/index.md), which is the page prepared for GitHub Pages. This document and that one should be updated together.
 
-Last updated: 17 November 2026.
+Last updated: 30 November 2026.
 
 The facts below describe the app in this repository at marketing version 1.0.0 (build 1). They are the basis for an App Store privacy label of **Data Not Collected**.
 
@@ -20,7 +20,7 @@ SleepNoise does not collect, store on a server, or send any personal data.
 
 **Purchases.** The one in-app purchase is handled by Apple. Apple gives the app proof of the purchase: which product, when, whether it is revoked, and whether it arrived through Family Sharing. That proof does not include a name, an email address, or payment details. The app stores, on the iPhone, that Pro is purchased, the date, whether the purchase is shared with the family, and the product name the store returned, so the receipt can be shown. Apple's sales reports to the developer are totals and do not identify a person. Apple's own privacy policy covers Apple's processing.
 
-**If you write to us.** The app can open the person's own mail app, with the name of the app as the subject and nothing else filled in. That row is hidden until a public address is configured, and none is configured in this version. A message someone chooses to send is received at that address and used only to answer. How long it is kept, and the address itself, are not yet stated in this repository. A person will be able to ask for deletion by writing to the same address, and can complain to their data-protection authority.
+**If you write to us.** The app can open the person's own mail app, with the name of the app as the subject and nothing else filled in. That row is hidden until a public address is configured, and none is configured in this version. A message someone chooses to send is received at that address and used only to answer. It is deleted within 30 days. The address itself is not yet stated in this repository. A person will be able to ask for deletion by writing to the same address, and can complain to their data-protection authority.
 
 **Permissions.** The app does not prompt for access to contacts, photos, location, microphone, tracking, or health data. It links CallKit only to learn whether a phone call is in progress, so playback does not resume over the call. It does not learn who is calling and it stores nothing from that check. Background audio is the product: after Play, sound continues with the screen locked.
 
@@ -44,7 +44,7 @@ SleepNoise no recoge datos personales, no los guarda en un servidor y no los env
 
 **Compras.** La única compra dentro de la app la gestiona Apple. Apple entrega a la app el justificante: qué producto, cuándo, si está revocada y si llegó por En familia. Ese justificante no incluye nombre, correo ni datos de pago. La app guarda en el iPhone que Pro está comprado, la fecha, si la compra es de un familiar y el nombre del producto que devolvió la tienda, para poder mostrar el recibo. Los informes de ventas que Apple da al desarrollador son totales y no identifican a una persona. El tratamiento que hace Apple se rige por su propia política.
 
-**Si nos escribes.** La app puede abrir la app de correo de la persona, con el nombre de la app como asunto y nada más escrito. Esa fila permanece oculta hasta que haya una dirección pública, y esta versión no tiene ninguna. Un mensaje que alguien decide enviar se recibe en esa dirección y se usa solo para responder. Cuánto se conserva, y cuál es la dirección, todavía no constan en este repositorio. Se podrá pedir el borrado escribiendo a la misma dirección, y se puede reclamar ante la autoridad de protección de datos.
+**Si nos escribes.** La app puede abrir la app de correo de la persona, con el nombre de la app como asunto y nada más escrito. Esa fila permanece oculta hasta que haya una dirección pública, y esta versión no tiene ninguna. Un mensaje que alguien decide enviar se recibe en esa dirección y se usa solo para responder. Se borra en 30 días. Cuál es la dirección, todavía no consta en este repositorio. Se podrá pedir el borrado escribiendo a la misma dirección, y se puede reclamar ante la autoridad de protección de datos.
 
 **Permisos.** La app no pide acceso a contactos, fotos, ubicación, micrófono, rastreo ni datos de salud. Enlaza CallKit solo para saber si hay una llamada en curso, y así no reanudar el sonido encima de ella. No sabe con quién es la llamada y no guarda nada de esa consulta. El audio en segundo plano es el producto: tras pulsar Play, el sonido sigue con la pantalla bloqueada.
 
@@ -56,10 +56,9 @@ SleepNoise no recoge datos personales, no los guarda en un servidor y no los env
 
 ## Before this page is linked from App Store Connect
 
-Three facts are deliberately absent, because they are not in the repository and this document does not invent them:
+A reply email is deleted within 30 days (30 días). Two facts are still absent, because they are not in the repository and this document does not invent them:
 
 1. The legal name of the controller (the person or company responsible for the app and for any email it receives).
 2. The contact address.
-3. The period after which a reply email is deleted.
 
-Until those three are written here and in [`privacy/index.md`](privacy/index.md), this page is the policy text and is not yet the privacy URL. Guideline 5.1.1 also expects the policy to be readable inside the app. The page "What's not here" does not yet include this text.
+Until those two are written here and in [`privacy/index.md`](privacy/index.md), this page is the policy text and is not yet the privacy URL. Guideline 5.1.1 also expects the policy to be readable inside the app. The page "What's not here" does not yet include this text.
