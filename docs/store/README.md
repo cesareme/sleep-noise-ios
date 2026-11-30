@@ -33,9 +33,13 @@ exclude:
   - agents
   - briefs
   - design
+  - lanzamiento
   - research
   - store
+  - ARCHITECTURE.md
   - PLAN-DESARROLLO-AGENTES-2026-11-16.md
+  - PRIVACY.md
+  - SECURITY.md
   - PLAN-MAESTRO-2026-11-16.md
   - PLAN-SIMPLE-1.0.md
   - RECONCILIACION-PRODUCTO-DISENO-2026-11-16.md
@@ -63,7 +67,7 @@ La página solo cambia cuando el cambio llega a `main`.
 | App Store Connect › copyright y condición de comerciante en la UE | Ver `privacidad.md` §6 |
 | `ficha-es.md` y `ficha-en.md` › palabras clave | Elegir la opción A o la B. Sin respuesta vale la B, la que no lleva palabras de diagnóstico. De paso, resolver la contradicción entre `AGENTS.md` §5.4, la guía §0.4 y la guía §5e.15 sobre si esas palabras caben en ese campo |
 | `ficha-en.md` › subtítulo; las dos fichas › captura 1 | Mantener "Pay once." en el subtítulo inglés y "Un solo pago." con "sin tarjeta" en la captura 1, o pasar a los textos de reserva. La directriz 2.3.7 no quiere precios ni condiciones en nombre, subtítulo y capturas. Sin respuesta se quedan los que fijan la guía y C57 |
-| Las dos fichas › texto promocional y descripción | "Nunca se repite" y "never loops": esperar al cambio de audio y a su test (tabla de abajo) o pasar al texto de reserva |
+| Las dos fichas › texto promocional y descripción | Cerrado el 30-11-2026 (D-11): se pega el texto que se puede comprobar, sin archivos de audio ni bucles. "Nunca se repite" y "never loops" no van en la 1.0. El cambio de audio queda para una versión posterior |
 | Las dos fichas › descripción, tercer párrafo | Aceptar o no la enmienda que dice qué añade Pro (directriz 2.3.2). Si se acepta, se enmienda también la guía §5e.15 |
 | Política de privacidad dentro de la app | Ajustes y la página "Lo que no hay" ya existen (`SettingsSheet`, `WhatIsNotHerePage`), pero la página no lleva ni el texto de la política ni un enlace. Decidir cuál de los dos y con qué título de fila (la guía de copy §0.2 no admite "Política" ni "Privacidad" como título) y encargar el cambio, que es de código y de catálogo. Sin él no se envía (`notas-revision.md`, condición 1) |
 | `AppLinks.authorAddress` y `AppLinks.appStoreID` | Están vacíos. Sin la dirección pública no aparece "Escribir al autor" en Ajustes, y sin el identificador numérico de la app no aparece "Escribir una reseña" en el recibo. Dárselos a quien haga el cambio de código; la dirección es la misma de la política |
@@ -76,7 +80,6 @@ Los textos describen la 1.0 de `docs/PLAN-SIMPLE-1.0.md`, y el código de 1.0 (p
 
 | Frase | Dónde está | Depende de |
 |---|---|---|
-| "Sonido que nunca se repite", "un ruido que no se repite jamás", "never loops" | Promoción y descripción, en los dos idiomas | Un cambio de audio y un test que no existen. El generador (`XorShift32`) tiene un estado de 32 bits: su secuencia vuelve a empezar cada 2^32 − 1 muestras, unas 24 h 51 min a 48 kHz. Y las semillas de `RenderState` son constantes: solo el calendario del trueno cambia en cada arranque (`SleepAudioEngine`), así que cada arranque de la app repite la misma secuencia desde la primera muestra. Para sostener la frase hace falta una semilla distinta por arranque, un estado de 64 bits y el test de autocorrelación de C53. Si no llega, valen los textos de reserva de las fichas, que dicen lo comprobable: no hay archivos de audio ni bucles. La app dice lo mismo en la hoja Capas (`capas.nota`, "Nada se repite."), con la misma dependencia. Decide el dueño; el cambio es de audio, con su único escritor |
 | Las texturas nombradas: océano, ventilador, trueno, hoguera, arroyo y cabina en Pro; viento entre las gratuitas | Notas de revisión; nota de la compra; descripción (océano y la lista de lo gratis); palabras clave, opciones A y B; captura 3 | La escucha del dueño (`docs/PLAN-SIMPLE-1.0.md` §4.3, fila 5: las texturas entran "si pasan la escucha"). La textura que no pase se quita del código, de esos cinco sitios y de la hoja Pro, y se vuelven a contar los caracteres |
 | "Si algo no suena, Ajustes › Escribir al autor" | Novedades, en los dos idiomas | La dirección pública del dueño. La fila existe en `SettingsSheet`, pero solo se enseña con `AppLinks.authorAddress` relleno y un cliente de correo en el iPhone (`SettingsTests.testWritingToTheAuthorNeedsAnAddressTheOwnerGave`). Hoy está vacío: sin dirección, esa línea de las novedades se quita |
 | La política de privacidad dentro de la app | Ya no está en las notas de revisión; `privacidad.md` §1 | **Condición de envío**: la directriz 5.1.1(i) pide la política en el campo de App Store Connect y también dentro de la app. La guía retiró la fila de privacidad de Ajustes (`ajustes.privacidad`) y dejó en su lugar "Lo que no hay": esa página existe (`WhatIsNotHerePage`) y no lleva ni el texto ni un enlace. Tiene que llevar el texto de la política, que es corto, o un enlace a la URL de Pages. Mejor el texto: el enlace saca a la persona de la app y depende de la red. Cuando esté, la frase vuelve a las notas (`notas-revision.md`, condición 1) |
@@ -84,7 +87,9 @@ Los textos describen la 1.0 de `docs/PLAN-SIMPLE-1.0.md`, y el código de 1.0 (p
 | Todo lo que las notas dicen de comprar y de restaurar | Notas de revisión, nota de la compra | El sandbox. Los estados de la hoja están cubiertos por tests con la tienda de guion (`ScriptedProStore`); la compra de verdad no se ha hecho nunca (`notas-revision.md`, condición 3) |
 | Now Playing con la pantalla apagada, el final del temporizador, la pantalla Noche (el gesto de volver y lo que hay tras la pantalla de bloqueo de 21:00 a 07:00) y "reinstalar no da otra prueba" | Notas de revisión | Verlo en un iPhone. En código están hechos y con tests (`notas-revision.md`, condición 4) |
 
-Lo que estaba en esta tabla y ya se cumple en el código, con el tipo que lo sostiene:
+Lo que estaba en esta tabla y ya se cumple, con lo que lo sostiene:
+
+- "Sin archivos de audio ni bucles" / "No audio files, no loops", en la promoción, en la primera frase de la descripción y en la hoja Capas (`capas.nota`: "No hay archivo ni bucle." / "No file and no loop."). Cerrado el 30-11-2026 por texto, no por audio (D-11). El generador (`XorShift32`) sigue teniendo un estado de 32 bits: su secuencia vuelve a empezar cada 2^32 − 1 muestras, unas 24 h 51 min a 48 kHz, y las semillas de `RenderState` son constantes (solo el calendario del trueno cambia en cada arranque). Por eso la ficha no dice que la secuencia no se repite. Una semilla distinta por arranque, un estado de 64 bits y el test de autocorrelación de C53 no están en 1.0.
 
 - La prueba de siete noches que empieza en la hoja Pro, "sin tarjeta" (promoción, descripción, novedades, captura 1 y notas): `NightTrial`, `ProSheet`, `MixerModel.startTrial()`.
 - "A las tres de la mañana, la pantalla entera es el botón" y la captura 5: `NightScreen`, `FullScreenControl`.

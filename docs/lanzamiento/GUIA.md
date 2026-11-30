@@ -222,8 +222,8 @@ Tiempo: 1 hora y 30 minutos. Los textos ya están escritos y contados; tu trabaj
 
 Antes de pegar nada:
 
-- [ ] Lee la tabla "Antes de enviar: lo que estos textos dan por hecho" de `docs/store/README.md`. Cada fila es una frase de la ficha que depende de algo: la escucha, la prueba de 7 noches, la frase "nunca se repite". Lo que no se cumpla en el build que envíes, se quita de la ficha.
-- [ ] Cierra las decisiones de ficha de `DECISIONES.md` (D-11 y D-16 a D-22). Si no decides, cada una tiene su texto por defecto.
+- [ ] Lee la tabla "Antes de enviar: lo que estos textos dan por hecho" de `docs/store/README.md`. Cada fila es una frase de la ficha que depende de algo: la escucha, la prueba de 7 noches, la dirección de contacto. Lo que no se cumpla en el build que envíes, se quita de la ficha. "Nunca se repite" ya no está (D-11, 30-11-2026).
+- [ ] Cierra las decisiones de ficha de `DECISIONES.md` (D-16 a D-22; D-11 ya está cerrada). Si no decides, cada una tiene su texto por defecto.
 
 Qué haces tú, en App Store Connect, en el orden de `docs/store/README.md`:
 

@@ -31,18 +31,12 @@ Recuento: 12 de 30. Con la reserva, "pay" y "once" dejan de estar en el subtítu
 ## Texto promocional
 
 ```text en
-Sleep sound that never loops, made on your iPhone. Seven nights with everything, no card. One payment.
-```
-
-Recuento: 102 de 170.
-
-"Never loops" es una afirmación de hecho que el código no sostiene todavía (`README.md`, "Antes de enviar"). Si el cambio de audio y su test no llegan, o si el dueño lo prefiere, este es el texto de reserva, que solo dice lo que ya se puede comprobar:
-
-```text en
 No audio files, no loops: the sound is made on your iPhone as it plays. Seven nights with everything, no card. One payment.
 ```
 
 Recuento: 123 de 170.
+
+"Never loops" no se usa. `XorShift32` vuelve a su secuencia cada 2^32 − 1 muestras, unas 24 h 51 min a 48 kHz, y las semillas de `RenderState` son fijas: cada arranque repite la misma secuencia desde la primera muestra, salvo el calendario del trueno. Lo que el código sostiene es que no hay archivos de audio ni bucles grabados. Decidido el 30-11-2026 (D-11): el bloque de arriba es el que se pega. Un generador de 64 bits o una semilla por arranque queda para una versión posterior y no entra en 1.0.
 
 ## Palabras clave
 
@@ -71,7 +65,7 @@ En las dos, "noise" se mantiene como en el documento 11: el nombre se escribe en
 ## Descripción
 
 ```text en
-SleepNoise makes, on your iPhone and as it plays, a noise that never loops: white, pink and brown noise, rain, wind, ocean and the other textures, mixed under one finger. All textures, one line each.
+SleepNoise makes the sound on your iPhone, as it plays, with no audio files and no loops: white, pink and brown noise, rain, wind, ocean and the other textures, mixed under one finger. All textures, one line each.
 
 The Breathing tide paces the sea to six breaths a minute and recedes on its own. The timer fades instead of cutting and never touches your alarm. At three in the morning the whole screen is the button.
 
@@ -94,17 +88,9 @@ What’s not here.
 What plays gets painted.
 ```
 
-Recuento: 782 de 4000. Los cuatro primeros párrafos son los de la guía; los siete últimos son los titulares de las capturas, en orden, porque VoiceOver no lee las capturas (documento 11 §2.10); el séptimo es el de la captura nueva de la exploración 12 (19-11-2026). "Breathing tide" solo se escribe aquí, en prosa de ficha (C15).
+Recuento: 796 de 4000. Los cuatro primeros párrafos son los de la guía, con la primera frase cambiada el 30-11-2026 por la misma razón que el texto promocional (D-11); los siete últimos son los titulares de las capturas, en orden, porque VoiceOver no lee las capturas (documento 11 §2.10); el séptimo es el de la captura nueva de la exploración 12 (19-11-2026). "Breathing tide" solo se escribe aquí, en prosa de ficha (C15).
 
-Dos enmiendas propuestas, que no se aplican sin el sí del dueño porque el texto por defecto es el de la guía, letra a letra.
-
-Primera frase de reserva, por el mismo motivo que la del texto promocional (sustituye a la que va hasta los dos puntos):
-
-```text en
-SleepNoise makes the sound on your iPhone, as it plays, with no audio files and no loops:
-```
-
-Recuento: 89. Con ella la descripción pasa de 782 a 796.
+Una enmienda propuesta, que no se aplica sin el sí del dueño.
 
 Tercer párrafo, para la directriz 2.3.2. La descripción presenta la Marea y las capturas 3 y 4 enseñan funciones de Pro sin decir que lo son; hoy solo se deduce de la lista de lo gratis. Enmienda propuesta, también en la guía §5e.15:
 
@@ -112,7 +98,7 @@ Tercer párrafo, para la directriz 2.3.2. La descripción presenta la Marea y la
 Seven nights with everything, no card. After that, Pro, which adds the other textures, the Tide and unlimited mixes, is one payment; white, pink, brown, rain, wind, the whole timer and three mixes stay free.
 ```
 
-Recuento: 207. Con ella la descripción pasa de 782 a 844; con las dos enmiendas, a 858.
+Recuento: 207. Con ella la descripción pasa de 796 a 858.
 
 ## Novedades de la 1.0
 

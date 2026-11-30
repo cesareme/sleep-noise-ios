@@ -23,18 +23,12 @@ Recuento: 19 de 30. No dice lo mismo que el subtítulo inglés, que añade una c
 ## Texto promocional
 
 ```text es
-Sonido que nunca se repite, fabricado en tu iPhone. Siete noches con todo, sin tarjeta. Un solo pago.
-```
-
-Recuento: 101 de 170.
-
-"Nunca se repite" es una afirmación de hecho que el código no sostiene todavía (`README.md`, "Antes de enviar"). Si el cambio de audio y su test no llegan, o si el dueño lo prefiere, este es el texto de reserva, que solo dice lo que ya se puede comprobar:
-
-```text es
 Sin archivos de audio ni bucles: el sonido se fabrica en tu iPhone mientras suena. Siete noches con todo, sin tarjeta. Un solo pago.
 ```
 
 Recuento: 132 de 170.
+
+"Nunca se repite" no se usa. `XorShift32` vuelve a su secuencia cada 2^32 − 1 muestras, unas 24 h 51 min a 48 kHz, y las semillas de `RenderState` son fijas: cada arranque repite la misma secuencia desde la primera muestra, salvo el calendario del trueno. Lo que el código sostiene es que no hay archivos de audio ni bucles grabados. Decidido el 30-11-2026 (D-11): el bloque de arriba es el que se pega. Un generador de 64 bits o una semilla por arranque queda para una versión posterior y no entra en 1.0.
 
 ## Palabras clave
 
@@ -61,7 +55,7 @@ Elige el dueño. **Si no dice nada, vale la B.** La A es la que fija el document
 ## Descripción
 
 ```text es
-SleepNoise fabrica en tu iPhone, mientras suena, un ruido que no se repite jamás: ruido blanco, rosa y marrón, lluvia, viento, océano y las demás texturas, mezcladas a tu gusto bajo un dedo. Todas las texturas, una línea cada una.
+SleepNoise fabrica el sonido en tu iPhone, mientras suena, sin archivos de audio ni bucles: ruido blanco, rosa y marrón, lluvia, viento, océano y las demás texturas, mezcladas a tu gusto bajo un dedo. Todas las texturas, una línea cada una.
 
 La Marea acompasa el mar a seis respiraciones por minuto y se retira sola. El temporizador se funde en vez de cortar y nunca toca tu alarma. A las tres de la mañana, la pantalla entera es el botón.
 
@@ -84,17 +78,9 @@ Lo que no hay.
 Lo que suena, se pinta.
 ```
 
-Recuento: 812 de 4000. Los cuatro primeros párrafos son los de la guía; los siete últimos son los titulares de las capturas, en orden, porque VoiceOver no lee las capturas (documento 11 §2.10); el séptimo es el de la captura nueva de la exploración 12 (19-11-2026). Un cambio respecto a la guía: "acompasa el mar" en lugar de la palabra que la lista de palabras vetadas (§0.5) reserva a la línea de uso del océano.
+Recuento: 822 de 4000. Los cuatro primeros párrafos son los de la guía, con la primera frase cambiada el 30-11-2026 por la misma razón que el texto promocional (D-11; de paso se va "jamás", que afirmaba más que el inglés); los siete últimos son los titulares de las capturas, en orden, porque VoiceOver no lee las capturas (documento 11 §2.10); el séptimo es el de la captura nueva de la exploración 12 (19-11-2026). Un cambio respecto a la guía: "acompasa el mar" en lugar de la palabra que la lista de palabras vetadas (§0.5) reserva a la línea de uso del océano.
 
-Dos enmiendas propuestas, que no se aplican sin el sí del dueño porque el texto por defecto es el de la guía, letra a letra.
-
-Primera frase de reserva, por el mismo motivo que la del texto promocional (sustituye a la que va hasta los dos puntos y quita "jamás", que afirma más que el inglés):
-
-```text es
-SleepNoise fabrica el sonido en tu iPhone, mientras suena, sin archivos de audio ni bucles:
-```
-
-Recuento: 91. Con ella la descripción pasa de 812 a 822.
+Una enmienda propuesta, que no se aplica sin el sí del dueño.
 
 Tercer párrafo, para la directriz 2.3.2. La descripción presenta la Marea y las capturas 3 y 4 enseñan funciones de Pro sin decir que lo son; hoy solo se deduce de la lista de lo gratis. Enmienda propuesta, también en la guía §5e.15:
 
@@ -102,7 +88,7 @@ Tercer párrafo, para la directriz 2.3.2. La descripción presenta la Marea y la
 Siete noches con todo, sin tarjeta. Después, Pro, que añade las demás texturas, la Marea y mezclas sin límite, es un solo pago; blanco, rosa, marrón, lluvia, viento, todo el temporizador y tres mezclas siguen gratis.
 ```
 
-Recuento: 216. Con ella la descripción pasa de 812 a 874; con las dos enmiendas, a 884.
+Recuento: 216. Con ella la descripción pasa de 822 a 884.
 
 ## Novedades de la 1.0
 
@@ -221,4 +207,4 @@ Recuento: 45 de 42 (manda `shot-composer --list`; la segunda línea de la captur
 
 ## Si se abre también "Spanish (Mexico)"
 
-Todo igual salvo cuatro cambios (guía de copy §0.3): "generado" por "fabricado" en el texto promocional, "genera" por "fabrica" en la descripción, y "respirar" por "respiracion" en las palabras clave. En los textos de reserva el cambio es el mismo: "se genera", "genera" y "Generado". La app solo lleva una localización `es`, así que esa ficha enseñaría la misma interfaz.
+Todo igual salvo el español de México de la guía de copy §0.3: donde esta ficha dice "se fabrica" y "fabrica", aquella dice "se genera" y "genera", y en las palabras clave "respirar" donde esta dice "respiracion". La app solo lleva una localización `es`, así que esa ficha enseñaría la misma interfaz.
