@@ -2,7 +2,7 @@
 
 **Status.** Draft for the App Store privacy URL. Do not submit this URL until the three blanks at the end are filled in with a legal name, a contact address, and a retention period for email. The same blanks are still open in [`privacy/index.md`](privacy/index.md), which is the page prepared for GitHub Pages. This document and that one should be updated together.
 
-Last updated: 17 November 2026.
+Last updated: 30 November 2026.
 
 The facts below describe the app in this repository at marketing version 1.0.0 (build 1). They are the basis for an App Store privacy label of **Data Not Collected**.
 

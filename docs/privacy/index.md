@@ -4,7 +4,7 @@ title: SleepNoise · Privacy
 
 # SleepNoise · Privacy policy / Política de privacidad
 
-Last updated: 17 November 2026 / Última actualización: 17 de noviembre de 2026
+Last updated: 30 November 2026 / Última actualización: 30 de noviembre de 2026
 
 ## English
 

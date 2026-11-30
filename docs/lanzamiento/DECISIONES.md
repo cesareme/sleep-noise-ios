@@ -9,7 +9,7 @@ Fecha: 17-11-2026. Una sola lista, sin duplicados, de todo lo que sigue esperand
 Cómo leerla:
 
 - **Recomendación.** Si viene de los documentos, lleva *(fuente)*. Si los documentos no recomendaban nada y la propone esta guía, lleva *(guía)*: es una opinión, no una decisión tomada.
-- **Si no decides.** La regla del plan es que, pasado el plazo, se aplica la recomendación. Donde eso no vale porque el dato solo lo tienes tú, lo dice.
+- **Si no decides.** La regla del plan es que, pasado el plazo, se aplica la recomendación. Donde eso no vale porque el dato solo lo tienes tú, lo dice. El apartado 9 no entra en esa regla: es una propuesta y no aprueba el icono.
 - **Fichero que cambia.** Dónde se escribe la decisión. Los cambios de código los hace Claude por PR.
 - Para responder basta con el identificador y una palabra: "D-08: a".
 
@@ -162,6 +162,25 @@ Las decisiones que pedía `docs/design/12-EXPLORACION-COLOR-2026-11-19.md` §9, 
 | D-56 | **Cerrada el 19-11-2026: sí.** **Icono y hoja Pro sin color.** "La regla y la marea" sigue en negro; la hoja Pro sigue gris, sin pintura: nada de color donde se vende | Sí *(fuente: exploración 12 §9 n.º 2)* | Ya no aplica | Ninguno: `scripts/icon/` y `ProSheet` no se tocan |
 | D-57 | **Cerrada el 19-11-2026 por la mañana y superada por D-58 la misma tarde.** **Variante mínima en 1.0, ventana en 1.1.** Las bandas pintadas de las cuatro mezclas de la casa en Mezclas y la captura nueva de la tienda (exploración 12 §6.1) siguen en 1.0; la ventana y las reglas ya no esperan a la 1.1 | Variante mínima en 1.0 *(fuente: exploración 12 §9 n.º 3)* | Ya no aplica | `SleepNoise/Design/HousePaint.swift`, `PaintPolicy.swift`, `MixesSheet.swift`, `scripts/paint/`, `scripts/screenshots.sh`, `docs/store/ficha-*.md` (captura 7), `docs/PLAN-SIMPLE-1.0.md` §4.3 y §9 |
 | D-58 | **Cerrada el 19-11-2026 por la tarde: todo en 1.0.** **Camino A completo en 1.0, con la medida de batería como condición de envío.** La ventana pintada de 240 pt alrededor del Horizonte en la página de día (respira con el RMS real y la Marea; nil de noche, en Noche, en Madrugada, en la página nocturna, con `isLuminanceReduced`, con Aumentar contraste y al fondo), las reglas de 4 pt en Capas, el ajuste "Pintura: de día / nunca" (se apaga solo con Reducir movimiento más Aumentar contraste) y el andamiaje de MetricKit para medir. Ninguna cifra de batería se publica hasta medirla, y la medida de 20:00 a 21:00 y la prueba de cinco segundos (`PRUEBAS-EN-DISPOSITIVO.md` §11) son condición de envío. Icono, hoja Pro, Noche, Madrugada y página nocturna siguen sin color | Todo en 1.0 *(decisión del dueño, 19-11-2026)* | Ya no aplica | `SleepNoise/Design/Paint/`, `PaintPolicy.swift`, `PageView.swift`, `SoundLine.swift`, `LevelRule.swift`, `LayersSheet.swift`, `SettingsSheet.swift`, `PaintMetrics.swift`, `docs/design/12-EXPLORACION-COLOR-2026-11-19.md` §9, `docs/PLAN-SIMPLE-1.0.md` §4.3 y §9, `docs/lanzamiento/PRUEBAS-EN-DISPOSITIVO.md` §11, `docs/store/ficha-*.md` (captura 7) |
+
+## 9. Icono de 1.0 (30-11-2026)
+
+**Propuesta, pendiente de confirmar por el dueño.** No es una aprobación. Si no contestas, S-10 sigue pendiente de tu sí: el catálogo no cambia solo, y esta nota no lo da por aprobado.
+
+Recomendación: dejar en 1.0 el icono que ya está generado, "La regla y la marea". Son los tres PNG de `SleepNoise/Resources/Assets.xcassets/AppIcon.appiconset`: fondo negro, la regla en `texto` `#E8E4DC`, la marea en Índice `#F0C020`, cresta en x 576, trazo de 112 px. Default y Dark son el mismo dibujo. Tintado es la misma forma en un solo gris.
+
+Por qué, mirados los tres PNG y las alternativas que hay en el repositorio:
+
+- Es el icono que manda `docs/design/11-ICONO-Y-APP-STORE.md` §2.1 y el que escribe `scripts/icon/`. No lleva letra, luna, estrellas ni un icono de sonido. Default igual que Dark encaja con una app solo oscura (C32) y con D-56, que dejó el icono sin pintura.
+- El boceto de Grafito (`docs/design/concepts/grafito.md` §4) dibujaba la marea en rojo (`grafito-rojo`) y a 56 px. El icono construido no vuelve a ese rojo: el acento de 1.0 es Índice, y el documento 11 es el que se construyó.
+- Silencio (`docs/design/concepts/silencio.md` §6) es solo la regla, sin acento, porque un icono no suena. A 29 pt se acerca a un guion. No está construido.
+- Marea (`docs/design/concepts/marea.md` §4.14) es la ola con un punto en la cresta. No está construido.
+- Dial (`docs/design/concepts/dial.md` §4.14) es la regla con tres marcas y una aguja vertical. No está construido.
+- La cresta en x 563 (el 4:6 literal) está anotada en el generador y no está en el catálogo. El documento 11 recomienda 576: a 29 pt la diferencia es una fracción de punto.
+- El tintado a dos grises está en `scripts/icon/README.md` como candidata y no está en el catálogo. Separa la regla de la marea cuando iOS tiñe el icono; el documento 11 pide una sola capa monocroma. Hace falta ver las dos en un iPhone antes de cambiarla.
+- Clear, la cuarta apariencia de Icon Composer, no está en el catálogo. El `appiconset` de tres PNG es lo que 1.0 puede enviar. `scripts/icon/README.md` lo deja abierto como salida (a) o (b); esta propuesta es (b) para 1.0.
+
+Para confirmarlo hace falta verlo en la pantalla de inicio, en claro y en oscuro, a 60 pt y a 29 pt. La prueba que pide el README del generador sigue en pie: si alguien dice electrocardiograma, gráfica, amanecer, sol, sombrero o campana, se mira antes la cresta en 563. Hasta ese sí, esto es una propuesta.
 
 ## Cerradas: no vuelven
 
