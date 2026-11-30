@@ -43,7 +43,7 @@ The policy written for App Store Connect is [`docs/PRIVACY.md`](docs/PRIVACY.md)
 
 The render callback does not allocate, lock, or touch reference-counted objects. The main thread publishes one value-type command through a seqlock. The callback reads it, and if the write moved mid-read it keeps the previous command. Left and right run independent generators so the noise is wide in stereo, while swells stay centred. A layer whose gain has settled at zero is skipped. Output is soft-clipped, then scaled by a master gain that never touches the system volume. The same callback publishes the output level for the Horizon.
 
-There are no sample loops in the bundle. The noise generator is a 32-bit state with fixed seeds, apart from the thunder schedule, which is chosen at launch. A very long run can therefore repeat, and two launches follow the same sequence except for thunder. The store notes treat "never loops" as a claim this version does not yet support. Detail, and a diagram of the pipeline, are in [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
+There are no sample loops in the bundle. The noise generator is a 32-bit state with fixed seeds, apart from the thunder schedule, which is chosen at launch. A very long run can therefore repeat, and two launches follow the same sequence except for thunder. The store listing and the Layers note say there are no audio files and no loops. They do not say the sequence never repeats. Detail, and a diagram of the pipeline, are in [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
 
 ## Status and version
 
@@ -79,7 +79,7 @@ Dates below are the ones written in [`docs/PLAN-SIMPLE-1.0.md`](docs/PLAN-SIMPLE
 
 **1.2.** An Apple Watch remote for the iPhone session, HealthKit only with an explicit opt-in, and iPad if sales justify it. Reading or writing HealthKit would change the privacy label in that release.
 
-[`docs/ROADMAP.md`](docs/ROADMAP.md) is an earlier sketch of widgets and the watch. Where it still describes a 60-minute free timer, one saved mix, or six sounds in total, the table in this README and `AccessPolicy.swift` are the ones that match the code.
+[`docs/ROADMAP.md`](docs/ROADMAP.md) is the sketch of widgets, Live Activity and the watch. The 1.0 facts in that file match the table above and `AccessPolicy.swift`: eleven sounds, a 1 to 360 minute timer for everyone, three free mixes, Settings, iPhone only, and the five Shortcuts.
 
 ## Business model
 

@@ -1352,19 +1352,19 @@
       }
     },
     "capas.nota": {
-      "comment": "Note at the foot of the Layers sheet.",
+      "comment": "Note at the foot of the Layers sheet. 1.0 does not claim the sequence never repeats (D-11): there is no audio file and no recorded loop.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mixed on your iPhone as they play. Nothing loops."
+            "value": "Mixed on your iPhone as they play. No file and no loop."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Se mezclan en tu iPhone mientras suenan. Nada se repite."
+            "value": "Se mezclan en tu iPhone mientras suenan. No hay archivo ni bucle."
           }
         }
       }
