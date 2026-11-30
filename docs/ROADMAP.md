@@ -1,12 +1,12 @@
 # Roadmap
 
-SleepNoise 1.0 is an on-device mixer: six synthesized beds, a fading sleep timer, saved mixes, and a single non-consumable Pro unlock. Later versions should stay offline-first. Do not add accounts, ads, or analytics to “complete” these items.
+SleepNoise 1.0 is an on-device mixer: eleven synthesized sounds, a fading sleep timer of 1 to 360 minutes for everyone, three saved mixes on the free tier, and a single non-consumable Pro unlock. Later versions should stay offline-first. Do not add accounts, ads, or analytics to “complete” these items.
 
 ## v1.1 — Widgets and Live Activity
 
 - Home Screen widgets (small and medium) that show the active mix name, whether audio is running, and the timer remaining.
 - A Lock Screen widget with the same snapshot.
-- App Intents for Play, Pause, and “start my last mix” so the widgets and Shortcuts can drive the existing engine. The intent should call the same entitlement checks as the mixer. A free user cannot start fan or ocean from a widget.
+- The five Shortcuts already ship in 1.0: play the last mix, pause, play a mix by name, set the timer, and Small Hours (`SleepNoise/Intents/SleepIntents.swift`). Widgets and a Live Activity should call those intents, with the same entitlement checks as the mixer. A free user cannot start fan or ocean from a widget.
 - A Live Activity (and Dynamic Island presentation on supported iPhones) for a running timer: remaining time, a calm icon, and pause. Update it from the timer’s existing end date rather than a second clock.
 - Widget timelines should not spin the audio engine. They read a small `Codable` snapshot the app already writes (levels, mix name, end date, playing flag).
 - Keep the widget extension free of third-party code and of any network client.
@@ -39,13 +39,13 @@ Do these before submitting 1.0. The implementation in this repo does not replace
 ### Privacy nutrition label and policy
 
 - [ ] Nutrition label: **Data Not Collected**. No tracking, no identifiers, no diagnostics, no purchases linked to you outside Apple’s own transaction.
-- [ ] Privacy policy URL, even though the label is empty. The page should say, in English and Spanish: audio is synthesized on device, mixes stay in `UserDefaults`, there is no account, no analytics, no ads, and purchases are handled by Apple. Link it from App Store Connect and, if you add a Settings screen later, from the app.
+- [ ] Privacy policy URL, even though the label is empty. The page should say, in English and Spanish: audio is synthesized on device, mixes stay in `UserDefaults`, there is no account, no analytics, no ads, and purchases are handled by Apple. Link it from App Store Connect. Settings already exists; the policy is not inside the app yet (`docs/lanzamiento/DECISIONES.md`, D-06).
 - [ ] Privacy manifest stays in sync with that page. Today it declares no collected data types and `UserDefaults` access reason `CA92.1`.
 - [ ] No App Tracking Transparency prompt. There is nothing to track.
 
 ### Screenshots and metadata
 
-- [ ] iPhone 6.7-inch and 6.5-inch screenshots, plus 13-inch iPad if the universal target stays. Capture the mixer, the timer, and the paywall. Use a device status bar, not a mock.
+- [ ] iPhone screenshots only. The target is iPhone (`TARGETED_DEVICE_FAMILY` is `"1"` in `project.yml`); do not add an iPad set. `scripts/screenshots.sh` writes seven captures per language at 1320×2868, including the mixer, the timer and the Pro sheet. The composed shots hide the status bar, as the store spec asks.
 - [ ] Localized screenshots for English and Spanish, or a single set only if every caption is in the language of that localization. Don’t put English marketing text on the Spanish set.
 - [ ] App name, subtitle, description, keywords, and promotional text written separately in English and Spanish. Keywords describe the utility (sleep, noise, rain, timer) without trademarked competitor names and without stuffing.
 - [ ] Support URL and a contact address that someone reads.
@@ -65,7 +65,7 @@ Apple rejects noise and sleep apps that look like a template with the art swappe
 - The beds are original procedural DSP (Kellet pink, leaky-integrator brown, filtered noise plus LFOs). There are no looped recordings and no asset packs.
 - The UI, copy, and icon are original. Don’t reskin this target into a second listing (“Baby Noise”, “Focus Noise”) with the same binary.
 - Metadata names what the app does and doesn’t repeat a keyword block across languages.
-- One non-consumable, with Restore, and a free tier that is usable without paying (white, pink, brown, rain, up to 60 minutes, one mix). Don’t lock the entire mixer behind the paywall.
+- One non-consumable, with Restore, and a free tier that is usable without paying (white, pink, brown, rain and wind; the whole timer, from 1 to 360 minutes; three saved mixes, `AccessPolicy.freeSavedMixLimit`). Don’t lock the entire mixer behind the paywall.
 - No private APIs, no repackaged web view, no “minimal experience” that is only a play button and a color.
 
 If a 4.3 rejection arrives, reply with the DSP location (`SleepNoise/Audio/DSP`), the entitlement split, and the fact that audio is generated at runtime. Don’t ship a trivial palette change and resubmit the same product.

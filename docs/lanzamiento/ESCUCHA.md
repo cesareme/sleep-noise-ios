@@ -61,7 +61,7 @@ Y una prueba de repetición, solo con hoguera, lluvia y trueno:
 
 | # | Prueba | Qué apuntas |
 |---|---|---|
-| 8 | Arranca, escucha los primeros 15 segundos, cierra la app del todo, ábrela y arranca otra vez (si usas la tienda local, relánzala desde Xcode) | Si reconoces el mismo principio. Las semillas del sonido son fijas en cada arranque (solo el calendario del trueno cambia): interesa saber si se nota. Tiene que ver con la frase "nunca se repite" de la ficha (`DECISIONES.md`, D-11) |
+| 8 | Arranca, escucha los primeros 15 segundos, cierra la app del todo, ábrela y arranca otra vez (si usas la tienda local, relánzala desde Xcode) | Si reconoces el mismo principio. Las semillas del sonido son fijas en cada arranque (solo el calendario del trueno cambia): interesa saber si se nota. La ficha ya no dice que la secuencia no se repite (D-11, cerrada el 30-11-2026 por texto) |
 
 ## 4. Qué oír en cada textura
 

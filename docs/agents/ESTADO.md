@@ -1,12 +1,12 @@
 # Tablero de estado · SleepNoise 1.0
 
-Última actualización: 17-11-2026. Plan vigente: `docs/PLAN-SIMPLE-1.0.md` (12 paquetes, 4 semanas). Este tablero sustituye al de 67 paquetes del plan anterior.
+Última actualización: 30-11-2026. Plan vigente: `docs/PLAN-SIMPLE-1.0.md` (12 paquetes, 4 semanas). Este tablero sustituye al de 67 paquetes del plan anterior.
 
 Solo lo edita Claude Code, en el mismo PR que cambia un estado o en el siguiente. Si el tablero y el plan difieren en autor o revisor, manda el plan.
 
 Estados: pendiente, en curso, en revisión, cambios, integrado, atascado, cancelado.
 
-Resumen: 9 integrados (S-01 a S-07, S-09 y S-10), 1 en revisión (S-08), 2 pendientes que dependen del dueño (S-11 beta y S-12 envío). Por indicación del dueño, Claude hizo también los paquetes asignados a Cursor. Guía del dueño: `docs/lanzamiento/`.
+Resumen: 10 integrados (S-01 a S-10), 2 pendientes que dependen del dueño (S-11 beta y S-12 envío). Pigmento está en `main` (PR 22, 19-11). Por indicación del dueño, Claude hizo también los paquetes asignados a Cursor. Guía del dueño: `docs/lanzamiento/`. De aquí al envío: `docs/lanzamiento/CHECKLIST-ENVIO.md`.
 
 | Id | Paquete | Autor | Revisor | Semana | Rama | Estado | PR |
 |---|---|---|---|---|---|---|---|
@@ -17,7 +17,7 @@ Resumen: 9 integrados (S-01 a S-07, S-09 y S-10), 1 en revisión (S-08), 2 pendi
 | S-05 | Códec de mezclas v2, mezclas de la casa, políticas de interrupción y de ruta | Claude (era Cursor) | Claude | 2 | `claude/s-05-mezclas-politicas` | fusionado 17-11 | 9 |
 | S-06 | Noche, Madrugada, Temporizador, Marea y Mezclas en Grafito (con ganancia maestra con rampa) | Claude | Cursor (CI) | 2-3 | `claude/s-06-noche-temporizador` | fusionado 17-11 | 11 |
 | S-07 | Hoja Pro, prueba de 7 noches, recibo y estados de la tienda; sandbox | Claude | Cursor (CI) | 3 | `claude/s-07-pro-prueba` | fusionado 17-11 | 14 |
-| S-08 | Catálogo de cadenas EN y ES, test de interfaz que genera las capturas | Claude | Cursor (CI) | 3 | `claude/s-08-cadenas-capturas` | en revisión | - |
+| S-08 | Catálogo de cadenas EN y ES, test de interfaz que genera las capturas | Claude | Cursor (CI) | 3 | `claude/s-08-cadenas-capturas` | fusionado 17-11 | 15 |
 | S-09 | Ficha de App Store EN y ES, notas para revisión, "Lo que no hay", política de privacidad | Claude (era Cursor) | Claude + dueño | 3 | `claude/s-09-ficha` | fusionado 17-11 | 12 |
 | S-10 | Icono "La regla y la marea" | Claude | Dueño | 3 | `claude/s-10-icono` | fusionado 17-11, pendiente de aprobar por el dueño | 13 |
 | S-11 | Correcciones de la beta | Claude | Cursor (CI) | 4 | `claude/s-11-beta` | pendiente | - |
@@ -29,8 +29,16 @@ Notas:
 - Las ramas de los paquetes pendientes son nombres propuestos: se fijan al lanzar cada paquete.
 - Pendiente del dueño tras fusionar S-01: proteger `main` y marcar el check `verify` de la CI como obligatorio. En ese momento conviene añadir `.github/CODEOWNERS` para `scripts/`, `.github/` y `project.yml`: hoy la CI solo avisa cuando un PR toca la puerta, no lo impide.
 - El PR #3 se cerró el 17-11-2026 al fusionar S-02 (PR 6), que lo sustituye.
-- Mínimo de tests: `scripts/verify-min-tests.txt` (hoy 49). Claude lo sube al total nuevo al fusionar cada paquete que añade tests.
-- El lint de la lista negra de palabras (`docs/design/10-GUIA-DE-COPY.md` §0.5) todavía no existe: `CopyLintTests` solo cubre los términos médicos. Propuesta del integrador: entra con S-08, ampliando `CopyLintTests` junto al catálogo de cadenas. Hasta entonces el punto 4 de la definición de hecho se revisa a mano.
+- Mínimo de tests: el número de `scripts/verify-min-tests.txt` (hoy 754). Claude lo sube al total nuevo al fusionar cada paquete que añade tests. No se baja para hacer pasar un PR.
+- El lint de copy ya no se limita a los términos médicos. `CopyLintTests` aplica las dos listas de `docs/design/10-GUIA-DE-COPY.md` (§0.4 y §0.5) a los valores del catálogo, en inglés y en español, y a los bloques de `docs/store/ficha-*.md`. Entró con S-08 (PR 15).
+- PRs 16 a 22, fusionados después del tablero del 17-11:
+  - 16 (17-11): guía de lanzamiento del dueño (`docs/lanzamiento/`).
+  - 17 (17-11): notas de revisión y textos de tienda comprobados contra el código final de 1.0.
+  - 18 (17-11): tres decisiones del dueño: restaurar de noche (D-08), un solo tope de seis capas (D-32) y Noche terminada que cede de día (D-52).
+  - 19 (18-11): portada pública del repositorio.
+  - 20 (19-11): exploración de color (`docs/design/12-EXPLORACION-COLOR-2026-11-19.md`).
+  - 21 (19-11): oportunidades competitivas después de 1.0.
+  - 22 (19-11): Pigmento, bandas de las mezclas de la casa, ventana pintada de la página de día, reglas de Capas y el ajuste Pintura. El detalle está en "Pigmento 1.0", más abajo. El suelo de tests quedó en 754.
 - La mitad B del brief S-03 se revalidó contra `main` el 17-11-2026, con S-02 ya fusionado. Las dos mitades se pueden lanzar; la B después de que entre la A, por el límite de un PR de Cursor.
 
 ## Lo que S-03 deja abierto

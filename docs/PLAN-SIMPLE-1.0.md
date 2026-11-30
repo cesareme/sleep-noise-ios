@@ -72,7 +72,7 @@ Se construye con la Dirección de diseño 03 tal cual. Lo esencial para los agen
 | 12-13 | Mezclas, guardar y renombrar | Formato v2, sin iCloud |
 | 14-15, 33 | Hoja Pro, prueba y recibo | Completa |
 | 16 | Primer uso | Sin onboarding, como dice el 03 |
-| 18 | Ajustes | Lista mínima: Noche, Pintura (día: De día / Nunca, D-58), Háptica, Pro, Lo que no hay, Escribir al autor |
+| 18 | Ajustes | Lista mínima: Noche, Pintura (día: De día / Nunca, D-58), Pro, Lo que no hay, Escribir al autor. Háptica no se construyó (D-28, 30-11-2026): no hay nada que ajustar |
 | 24 | Siri y Atajos | Cinco intents: `PlayLastMix`, `Pause`, `PlayMix`, `SetTimer`, `SmallHours` |
 | 27 | Icono "La regla y la marea" | Completo |
 | 28 | Seis capturas y titulares de C57, más una séptima: Mezclas de día con las bandas pintadas | Sin vídeo de vista previa (1.1). La séptima es la de la exploración 12 (D-57, 19-11-2026), sin segunda línea: la de reserva espera a una captura de la página pintada (C04) |
