@@ -42,7 +42,7 @@ SleepNoise no recoge datos personales, no los guarda en un servidor y no los env
 
 **Lo que se queda en el iPhone.** Las mezclas, los niveles y los ajustes se guardan en el iPhone. Solo salen de él dentro de las copias de seguridad que la persona hace con Apple. Si se empieza la prueba de siete noches, se guarda un registro pequeño en el llavero de ese iPhone: cuándo empezó, cuándo se observó por última vez y cuánto tiempo se ha consumido. El elemento no se sincroniza y solo está disponible tras el primer desbloqueo de ese dispositivo. La app también guarda en el iPhone un resumen diario que entrega Apple (MetricKit) con la luminancia media de la pantalla y la CPU que usó la app, para medir el coste de la pintura; se queda fuera de las copias de seguridad y no sale del iPhone. La app no envía nada de esto al desarrollador ni a nadie más.
 
-**Compras.** La única compra dentro de la app la gestiona Apple. Apple le entrega a la app el justificante: qué producto, cuándo, si está revocada y si llegó por En familia. Ese justificante no incluye nombre, correo ni datos de pago. La app guarda en el iPhone que Pro está comprado, la fecha, si la compra es de un familiar y el nombre del producto que devuelve la tienda, para poder mostrar el recibo. Los informes de ventas que Apple da al desarrollador son totales y no identifican a una persona. El tratamiento que hace Apple se rige por su propia política.
+**Compras.** La única compra dentro de la app la gestiona Apple. Apple entrega a la app el justificante: qué producto, cuándo, si está revocada y si llegó por En familia. Ese justificante no incluye nombre, correo ni datos de pago. La app guarda en el iPhone que Pro está comprado, la fecha, si la compra es de un familiar y el nombre del producto que devolvió la tienda, para poder mostrar el recibo. Los informes de ventas que Apple da al desarrollador son totales y no identifican a una persona. El tratamiento que hace Apple se rige por su propia política.
 
 **Si nos escribes.** La app puede abrir la app de correo de la persona, con el nombre de la app como asunto y nada más escrito. Esa fila permanece oculta hasta que haya una dirección pública, y esta versión no tiene ninguna. Un mensaje que alguien decide enviar se recibe en esa dirección y se usa solo para responder. Cuánto se conserva, y cuál es la dirección, todavía no constan en este repositorio. Se podrá pedir el borrado escribiendo a la misma dirección, y se puede reclamar ante la autoridad de protección de datos.
 
@@ -52,7 +52,7 @@ SleepNoise no recoge datos personales, no los guarda en un servidor y no los env
 
 **Cambios.** Si la app empieza alguna vez a recoger o a enviar datos, esta página lo dirá antes de que esa versión se publique. Leer o escribir en Salud, añadir iCloud o hacer una conexión de red propia serían un cambio de ese tipo.
 
-**Esta página.** Si se aloja en GitHub Pages, GitHub puede registrar las visitas a ella, como explica su propia declaración de privacidad. Ese alojamiento es distinto de la app. La app no carga esta página.
+**Esta página.** Si se aloja en GitHub Pages, GitHub puede registrar las visitas, como explica su propia declaración. Ese alojamiento es distinto de la app. La app no carga esta página.
 
 ## Before this page is linked from App Store Connect
 
