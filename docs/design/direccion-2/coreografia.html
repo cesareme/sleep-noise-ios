@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>SleepNoise · coreografía de movimiento (propuesta)</title>
+<style>
+  :root { --negro:#000; --hoja:#1C1C1E; --texto:#F2F2F2; --texto2:#8E8E93; --texto3:#3A3A3C; --trazo:#262628; --indice:#F0C020; --noche:#8A8A8E; }
+  html,body { margin:0; background:#0A0A0A; color:var(--texto); font-family:-apple-system,"SF Pro Text","Helvetica Neue",Helvetica,Arial,sans-serif; }
+  body.frames { background:#000; }
+  h1 { font-weight:500; font-size:18px; margin:24px 24px 4px; }
+  p.lead { margin:0 24px 16px; color:var(--texto2); font-size:13px; max-width:900px; line-height:1.45; }
+  .stage { display:flex; gap:28px; padding:8px 24px 16px; align-items:flex-start; }
+  .scene { display:flex; flex-direction:column; gap:8px; }
+  .scene h2 { font-size:12px; font-weight:500; color:var(--texto2); letter-spacing:.06em; text-transform:uppercase; margin:0 0 2px; }
+  .phone { position:relative; width:420px; height:912px; transform:scale(.62); transform-origin:top left; background:var(--negro); overflow:hidden; border-radius:40px; border:1px solid #1a1a1a; }
+  .phone-box { width:262px; height:568px; }
+  .page { position:absolute; inset:0; }
+  .head { position:absolute; left:20px; right:20px; top:92px; }
+  .title { font-size:34px; font-weight:500; letter-spacing:-.01em; height:41px; position:relative; }
+  .title span { position:absolute; left:0; top:0; white-space:nowrap; }
+  .state { font-size:17px; color:var(--texto2); margin-top:12px; height:22px; position:relative; }
+  .state span { position:absolute; left:0; top:0; white-space:nowrap; }
+  .window { position:absolute; left:0; right:0; top:184px; height:240px; overflow:hidden; }
+  .paint { position:absolute; inset:0; opacity:0; }
+  .paint.rain { background:
+      repeating-linear-gradient(104deg, rgba(120,150,190,.55) 0 1px, transparent 1px 7px),
+      repeating-linear-gradient(98deg, rgba(190,120,140,.35) 0 1px, transparent 1px 13px),
+      repeating-linear-gradient(110deg, rgba(60,80,120,.6) 0 2px, transparent 2px 9px),
+      linear-gradient(#0d1522,#06080c); }
+  .paint.sea { background:
+      repeating-linear-gradient(176deg, rgba(60,160,170,.5) 0 1px, transparent 1px 6px),
+      repeating-linear-gradient(170deg, rgba(20,90,110,.6) 0 2px, transparent 2px 11px),
+      repeating-linear-gradient(184deg, rgba(190,200,210,.25) 0 1px, transparent 1px 17px),
+      linear-gradient(#071418,#04090b); }
+  .veil { position:absolute; inset:0; background:linear-gradient(to bottom, rgba(0,0,0,.95) 0, rgba(0,0,0,.35) 40px, rgba(0,0,0,.35) 150px, rgba(0,0,0,.96) 100%); }
+  .horizon { position:absolute; left:20px; right:20px; top:292px; height:24px; }
+  .halo { position:absolute; left:0; right:0; top:50%; height:7px; transform:translateY(-50%); background:#000; opacity:0; }
+  .line { position:absolute; left:0; right:0; top:50%; height:1px; transform:translateY(-50%); background:var(--texto); opacity:.25; }
+  .rows { position:absolute; left:0; right:0; top:328px; }
+  .row { position:relative; height:80px; }
+  .row .name { position:absolute; left:20px; top:14px; font-size:20px; font-weight:500; white-space:nowrap; }
+  .row .name small { font-weight:400; color:var(--texto2); font-size:17px; }
+  .row .val { position:absolute; right:20px; top:18px; font-size:17px; color:var(--texto2); }
+  .row .track { position:absolute; left:20px; right:20px; top:44px; height:1px; background:var(--texto3); }
+  .row .lvl { position:absolute; left:20px; top:43.5px; height:2px; background:var(--texto); }
+  .lower { position:absolute; left:0; right:0; top:560px; }
+  .lrow { position:relative; height:72px; border-top:1px solid var(--trazo); margin:0 20px; font-size:20px; font-weight:500; }
+  .lrow span { position:absolute; left:0; top:24px; }
+  .lrow .r { left:auto; right:0; font-size:17px; font-weight:400; color:var(--texto2); }
+  .bar { position:absolute; left:0; right:0; bottom:0; height:83px; border-top:1px solid var(--trazo); }
+  .bar .w { position:absolute; top:14px; font-size:17px; font-weight:500; }
+  .bar .w.l { left:20px; } .bar .w.r { right:20px; }
+  .disc { position:absolute; left:50%; top:9px; width:44px; height:44px; margin-left:-22px; border-radius:50%; background:#1C1C1E; box-shadow:inset 0 1px 0 rgba(0,0,0,.6); }
+  .glyph { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; }
+  .glyph.play::before { content:""; border-left:16px solid var(--texto); border-top:10px solid transparent; border-bottom:10px solid transparent; margin-left:4px; }
+  .glyph.pause::before, .glyph.pause::after { content:""; width:5px; height:18px; background:var(--texto); margin:0 2px; }
+  .glyph.pause { opacity:0; }
+  .night { position:absolute; inset:0; pointer-events:none; }
+  .night .nline { position:absolute; left:20px; right:20px; top:303px; height:2px; background:var(--noche); opacity:0; }
+  .night .clock { position:absolute; left:0; right:0; top:360px; text-align:center; font-size:72px; font-weight:300; color:var(--noche); opacity:0; }
+  .night .fades { position:absolute; left:0; right:0; top:450px; text-align:center; font-size:17px; color:var(--noche); opacity:0; }
+  .night .hint { position:absolute; left:0; right:0; top:486px; text-align:center; font-size:14px; color:#5A5A5E; line-height:1.4; opacity:0; }
+  .night .more { position:absolute; left:0; right:0; bottom:48px; text-align:center; font-size:17px; color:var(--noche); opacity:0; }
+  .night .back { position:absolute; left:20px; bottom:48px; font-size:17px; color:#5A5A5E; opacity:0; }
+  .finger { position:absolute; width:56px; height:56px; margin:-28px 0 0 -28px; border-radius:50%; border:2px solid rgba(240,192,32,.9); opacity:0; }
+  .sheet { position:absolute; left:0; right:0; top:60px; bottom:83px; background:var(--hoja); border-radius:16px 16px 0 0; transform:translateY(110%); }
+  .sheet .grab { position:absolute; left:50%; top:6px; width:36px; height:5px; margin-left:-18px; border-radius:3px; background:#5A5A5E; }
+  .sheet h3 { margin:0; position:absolute; left:20px; top:24px; font-size:22px; font-weight:500; }
+  .sheet .hl { position:absolute; left:20px; right:20px; top:64px; height:1px; background:#2C2C2E; }
+  .sheet .sec { position:absolute; left:20px; top:92px; font-size:11px; letter-spacing:.08em; color:var(--texto2); }
+  .mrow { position:absolute; left:20px; right:20px; height:56px; }
+  .mrow .band { position:absolute; left:0; top:4px; width:40px; height:48px; }
+  .mrow .mn { position:absolute; left:56px; top:8px; font-size:17px; font-weight:500; }
+  .mrow .ms { position:absolute; left:56px; top:32px; font-size:13px; color:var(--texto2); }
+  .mrow .mw { position:absolute; right:0; top:12px; font-size:11px; letter-spacing:.08em; color:var(--texto2); opacity:0; }
+  .controls { margin:4px 24px 12px; display:flex; gap:12px; align-items:center; font-size:13px; color:var(--texto2); }
+  .controls input[type=range] { width:420px; }
+  .controls button { background:#1C1C1E; color:var(--texto); border:1px solid #333; border-radius:6px; padding:4px 10px; font-size:13px; }
+  .controls .t { font-variant-numeric:tabular-nums; min-width:70px; }
+  table { border-collapse:collapse; margin:8px 24px 28px; font-size:12.5px; }
+  th,td { text-align:left; padding:6px 10px; border-bottom:1px solid #222; vertical-align:top; }
+  th { color:var(--texto2); font-weight:500; }
+  td.k { color:var(--indice); font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .legend { margin:0 24px 8px; font-size:12px; color:var(--texto2); }
+  .frames .controls, .frames h1, .frames p.lead, .frames table, .frames .legend { display:none; }
+  .frames .stage { padding:12px; gap:16px; }
+</style>
+</head>
+<body>
+<h1>Coreografía propuesta: Play, cambio de mezcla y entrada a Noche</h1>
+<p class="lead">Maqueta de tiempo y curvas. Nada cambia de posición: solo grosor, opacidad y contenido. El círculo amarillo marca el dedo. Las tres escenas corren sobre la misma línea de tiempo de 8 s. Añade <code>?rm=1</code> para la variante con Reducir movimiento.</p>
+<div class="controls">
+  <button id="pp">Pausa</button>
+  <input id="scrub" type="range" min="0" max="8000" value="0" step="10">
+  <span class="t" id="tt">0,00 s</span>
+  <label><input type="checkbox" id="rm"> Reducir movimiento</label>
+</div>
+
+<div class="stage">
+  <div class="scene"><h2>1 · Play y pausa</h2><div class="phone-box"><div class="phone" id="s1"></div></div></div>
+  <div class="scene"><h2>2 · Cambio de mezcla (fundido cruzado 1,5 s)</h2><div class="phone-box"><div class="phone" id="s2"></div></div></div>
+  <div class="scene"><h2>3 · Entrada a Noche y vuelta con el dedo</h2><div class="phone-box"><div class="phone" id="s3"></div></div></div>
+</div>
+
+<p class="legend">Tabla de duraciones y curvas (propuesta). Reducir movimiento: cada fundido de la secuencia a 0,25 s y sin solapes; el Horizonte y la pintura se congelan como hoy.</p>
+<table>
+<tr><th>Momento</th><th>Elemento</th><th>Desde → hasta</th><th>Curva</th><th>Hoy (medido)</th></tr>
+<tr><td>Play</td><td>Horizonte: grosor 1 → 1,5 a 3 pt, opacidad 0,25 → 0,6 a 1, tinta → Índice</td><td class="k">0 → 800 ms</td><td>easeOut (la ganancia)</td><td>Igual; correcto</td></tr>
+<tr><td>Play</td><td>Pintura seca: opacidad 0 → 1, empezando cuando el raster existe</td><td class="k">+0 → 2000 ms</td><td>easeInOut</td><td>Salto a 0,88 en un fotograma (10,7 → 10,9 s)</td></tr>
+<tr><td>Play</td><td>Capa viva: presencia 0 → 1 con el RMS</td><td class="k">2000 ms</td><td>seguidor lineal</td><td>Igual</td></tr>
+<tr><td>Play</td><td>Palabra de estado "En silencio" → "Sonando…"</td><td class="k">400 → 650 ms</td><td>easeInOut</td><td>0 → 250 ms, a la vez que todo</td></tr>
+<tr><td>Pausa</td><td>Horizonte → hairline con la ganancia; pintura → 0,6</td><td class="k">0 → 1500 ms</td><td>easeInOut</td><td>Igual; correcto</td></tr>
+<tr><td>Mezcla</td><td>Hoja: baja sola 300 ms después del toque</td><td class="k">300 → 750 ms</td><td>sistema</td><td>No baja: el cambio ocurre tapado</td></tr>
+<tr><td>Mezcla</td><td>Sonido: ganancias viejas → nuevas, potencia constante</td><td class="k">0 → 1500 ms</td><td>seno/coseno</td><td>Suavizado de 20 ms</td></tr>
+<tr><td>Mezcla</td><td>Pintura: raster viejo → 0 y nuevo → 1, superpuestos</td><td class="k">0 → 1500 ms</td><td>easeInOut</td><td>Corte: 33 → 28 → 42 en 200 ms</td></tr>
+<tr><td>Mezcla</td><td>Nombre y filas: fundido de contenido</td><td class="k">750 → 1000 ms</td><td>easeInOut</td><td>En seco, tapado por la hoja</td></tr>
+<tr><td>Noche</td><td>Fase 1 · el color se apaga: Índice → texto, pintura → 0</td><td class="k">0 → 600 ms</td><td>easeIn</td><td>Todo a la vez en 2 s, doble exposición</td></tr>
+<tr><td>Noche</td><td>Fase 2 · la página se apaga (barra, filas, cabecera)</td><td class="k">300 → 1300 ms</td><td>easeIn, escalonado 100 ms</td><td>Idem</td></tr>
+<tr><td>Noche</td><td>Fase 3 · la hora emerge; después "Se funde a las", la pista, "+15 min"</td><td class="k">1100 → 2000 ms</td><td>easeOut, escalonado 150 ms</td><td>Idem</td></tr>
+<tr><td>Noche</td><td>Volver: el dedo quieto atenúa el contenido a 0,4 durante la pulsación; a los 600 ms, háptica; al soltar, la secuencia inversa</td><td class="k">0 → 600 · 0 → 1500 ms</td><td>linear · easeOut</td><td>Nada visible durante la pulsación</td></tr>
+<tr><td>Hojas</td><td>Suben hasta el borde de la barra; la barra y el Disco no se mueven</td><td class="k">sistema (≈450 ms)</td><td>sistema</td><td>Cada hoja trae su propia barra: el Disco viaja 830 pt</td></tr>
+<tr><td>Nivel</td><td>Línea 2 → 3 pt y a Índice al posarse el dedo; vuelve al soltar</td><td class="k">150 · 250 ms</td><td>easeInOut</td><td>Igual; correcto</td></tr>
+</table>
+<script>
+const Q = new URLSearchParams(location.search);
+const T = Number(Q.get('t'));
+const RM = Q.get('rm') === '1' || false;
+if (Q.get('frames') === '1') document.body.classList.add('frames');
+
+function phone(id, opts) {
+  const el = document.getElementById(id);
+  el.innerHTML = `
+  <div class="page">
+    <div class="window"><div class="paint rain"></div><div class="paint sea"></div><div class="veil"></div></div>
+    <div class="head">
+      <div class="title"><span class="t1">Rosa y lluvia</span><span class="t2" style="opacity:0">Mar y viento</span></div>
+      <div class="state"><span class="w1">En silencio</span><span class="w2" style="opacity:0">Sonando · se funde a las 23:45</span><span class="w3" style="opacity:0">En pausa</span></div>
+    </div>
+    <div class="horizon"><div class="halo"></div><div class="line"></div></div>
+    <div class="rows">
+      <div class="row r1"><div class="name">Lluvia <small>· en el tejado</small></div><div class="val">55</div><div class="track"></div><div class="lvl" style="width:209px"></div></div>
+      <div class="row r2"><div class="name">Rosa <small>· suave y equilibrado</small></div><div class="val">20</div><div class="track"></div><div class="lvl" style="width:76px"></div></div>
+      <div class="row r3" style="position:absolute;top:0;left:0;right:0;opacity:0"><div class="name">Viento <small>· entre árboles</small></div><div class="val">20</div><div class="track"></div><div class="lvl" style="width:76px"></div></div>
+      <div class="row r4" style="position:absolute;top:80px;left:0;right:0;opacity:0"><div class="name">Océano <small>· oleaje lento</small></div><div class="val">50</div><div class="track"></div><div class="lvl" style="width:190px"></div></div>
+    </div>
+    <div class="lower">
+      <div class="lrow"><span>Todas las capas</span></div>
+      <div class="lrow"><span>Marea</span></div>
+      <div class="lrow"><span>Temporizador</span><span class="r">Hasta dormirme · 45 min</span></div>
+    </div>
+    <div class="bar"><span class="w l">Mezclas</span><div class="disc"><div class="glyph play"></div><div class="glyph pause"></div></div><span class="w r">Noche</span></div>
+  </div>
+  <div class="sheet"><div class="grab"></div><h3>Mezclas</h3><div class="hl"></div><div class="sec">DE LA CASA</div>
+    <div class="mrow" style="top:116px"><div class="band paint rain" style="opacity:1;position:absolute"></div><div class="mn">Rosa y lluvia</div><div class="ms">lluvia 55 · rosa 20</div><div class="mw mw1" style="opacity:1">SONANDO</div></div>
+    <div class="mrow" style="top:180px"><div class="band paint sea" style="opacity:1;position:absolute"></div><div class="mn">Mar y viento</div><div class="ms">océano 50 · viento 20</div><div class="mw mw2">SONANDO</div></div>
+  </div>
+  <div class="night">
+    <div class="nline"></div><div class="clock">2:14</div><div class="fades">Se funde a las 2:59</div>
+    <div class="hint">Puedes apagar la pantalla.<br>El sonido sigue.<br>Mantén pulsado para volver</div>
+    <div class="more">+15 min</div><div class="back">Página</div>
+  </div>
+  <div class="finger"></div>`;
+  return el;
+}
+
+const anims = [];
+const q = (root, sel) => root.querySelector(sel);
+const qa = (root, sel) => Array.from(root.querySelectorAll(sel));
+const EASE = { out:'cubic-bezier(.16,.84,.44,1)', inout:'cubic-bezier(.45,0,.55,1)', in:'cubic-bezier(.6,0,.9,.4)', lin:'linear' };
+function A(el, kf, t0, dur, ease) {
+  if (!el) return;
+  const d = RM ? Math.min(dur, 250) : dur;
+  anims.push(el.animate(kf, { delay: t0, duration: Math.max(1, d), easing: ease || EASE.inout, fill: 'forwards' }));
+}
+function finger(root, x, y, t0, hold) {
+  const f = q(root, '.finger');
+  f.style.left = x + 'px'; f.style.top = y + 'px';
+  A(f, [{opacity:0, transform:'scale(.8)'}, {opacity:1, transform:'scale(1)', offset:.2}, {opacity:1, offset:.8}, {opacity:0}], t0 - 100, (hold || 300) + 200, EASE.lin);
+}
+// Horizonte: hairline -> línea sonora. "lit" 0..1 con la ganancia.
+function horizon(root, t0, dur, on, ease) {
+  const line = q(root, '.line');
+  const from = on ? {height:'1px', opacity:.25, background:'#F2F2F2'} : {height:'2.5px', opacity:.9, background:'#F0C020'};
+  const to   = on ? {height:'2.5px', opacity:.9, background:'#F0C020'} : {height:'1px', opacity:.25, background:'#F2F2F2'};
+  A(line, [from, to], t0, dur, ease || EASE.out);
+  A(q(root, '.halo'), [{opacity: on ? 0 : 1}, {opacity: on ? 1 : 0}], t0, dur, EASE.lin);
+}
+function breathe(root, t0, until) {
+  // la capa viva respira con el RMS: solo opacidad, acotada
+  const live = q(root, '.paint.rain');
+  const steps = []; const n = 24;
+  for (let i = 0; i <= n; i++) steps.push({ opacity: .62 + .2 * Math.sin(i / n * Math.PI * 5) });
+  anims.push(live.animate(steps, { delay: t0, duration: until - t0, easing: 'linear', fill: 'none', composite: 'replace' }));
+}
+function word(root, hide, show, t0) {
+  A(q(root, hide), [{opacity:1}, {opacity:0}], t0, 250);
+  A(q(root, show), [{opacity:0}, {opacity:1}], t0, 250);
+}
+function glyph(root, toPause, t0) {
+  A(q(root, '.glyph.play'), [{opacity: toPause ? 1 : 0}, {opacity: toPause ? 0 : 1}], t0, 200);
+  A(q(root, '.glyph.pause'), [{opacity: toPause ? 0 : 1}, {opacity: toPause ? 1 : 0}], t0, 200);
+}
+
+// ---- Escena 1: Play (0,5 s) y pausa (4,5 s)
+(function () {
+  const r = phone('s1');
+  const tPlay = 500, tPause = 4500;
+  finger(r, 210, 860, tPlay);
+  glyph(r, true, tPlay);
+  horizon(r, tPlay, 800, true);
+  // raster listo a los 350 ms: la pintura NACE desde 0 en ese instante, 2 s
+  const ready = tPlay + 350;
+  A(q(r, '.paint.rain'), [{opacity:0}, {opacity:.72}], ready, 2000);
+  word(r, '.w1', '.w2', tPlay + 400);
+  // pausa
+  finger(r, 210, 860, tPause);
+  glyph(r, false, tPause);
+  horizon(r, tPause, 1500, false, EASE.inout);
+  A(q(r, '.paint.rain'), [{opacity:.72}, {opacity:.43}], tPause, 1500);
+  word(r, '.w2', '.w3', tPause + 300);
+})();
+
+// ---- Escena 2: cambio de mezcla desde la hoja
+(function () {
+  const r = phone('s2');
+  // estado inicial: sonando, pintura lluvia
+  q(r, '.glyph.play').style.opacity = 0; q(r, '.glyph.pause').style.opacity = 1;
+  q(r, '.w1').style.opacity = 0; q(r, '.w2').style.opacity = 1;
+  q(r, '.line').style.cssText = 'height:2.5px;opacity:.9;background:#F0C020';
+  q(r, '.halo').style.opacity = 1;
+  q(r, '.paint.rain').style.opacity = .72;
+  const sheet = q(r, '.sheet');
+  // la hoja ya está arriba (sube hasta la barra: la barra no se mueve)
+  A(sheet, [{transform:'translateY(110%)'}, {transform:'translateY(0)'}], 0, 1, EASE.lin);
+  const tTap = 1200;
+  finger(r, 120, 60 + 208, tTap);
+  // 0 ms: la palabra "sonando" pasa de fila (confirmación), 300 ms después la hoja baja sola
+  A(q(r, '.mw1'), [{opacity:1}, {opacity:0}], tTap, 200);
+  A(q(r, '.mw2'), [{opacity:0}, {opacity:1}], tTap, 200);
+  A(sheet, [{transform:'translateY(0)'}, {transform:'translateY(110%)'}], tTap + 300, 450, EASE.inout);
+  // 0 → 1500: fundido cruzado de pintura, sincronizado con el de ganancias
+  A(q(r, '.paint.rain'), [{opacity:.72}, {opacity:0}], tTap, 1500);
+  A(q(r, '.paint.sea'),  [{opacity:0}, {opacity:.72}], tTap, 1500);
+  // el Horizonte no se apaga: la mezcla sigue sonando. Solo respira el grosor con el cruce.
+  A(q(r, '.line'), [{height:'2.5px'}, {height:'1.5px', offset:.5}, {height:'2.5px'}], tTap, 1500, EASE.inout);
+  // 750 → 1000: cuando la hoja ya no tapa, nombre y filas cambian de contenido
+  A(q(r, '.t1'), [{opacity:1}, {opacity:0}], tTap + 750, 250);
+  A(q(r, '.t2'), [{opacity:0}, {opacity:1}], tTap + 750, 250);
+  A(q(r, '.r1'), [{opacity:1}, {opacity:0}], tTap + 750, 250);
+  A(q(r, '.r2'), [{opacity:1}, {opacity:0}], tTap + 750, 250);
+  A(q(r, '.r3'), [{opacity:0}, {opacity:1}], tTap + 750, 250);
+  A(q(r, '.r4'), [{opacity:0}, {opacity:1}], tTap + 750, 250);
+})();
+
+// ---- Escena 3: entrada a Noche (0,5 s) y vuelta con el dedo (4,2 s)
+(function () {
+  const r = phone('s3');
+  q(r, '.glyph.play').style.opacity = 0; q(r, '.glyph.pause').style.opacity = 1;
+  q(r, '.w1').style.opacity = 0; q(r, '.w2').style.opacity = 1;
+  q(r, '.line').style.cssText = 'height:2.5px;opacity:.9;background:#F0C020';
+  q(r, '.halo').style.opacity = 1;
+  q(r, '.paint.rain').style.opacity = .72;
+  const t0 = 500;
+  finger(r, 378, 860, t0);
+  // Fase 1 (0 → 600): el color se apaga. Índice → texto; pintura → 0
+  A(q(r, '.line'), [{background:'#F0C020', height:'2.5px', opacity:.9}, {background:'#8A8A8E', height:'2px', opacity:1}], t0, 600, EASE.in);
+  A(q(r, '.paint.rain'), [{opacity:.72}, {opacity:0}], t0, 600, EASE.in);
+  A(q(r, '.halo'), [{opacity:1}, {opacity:0}], t0, 600, EASE.lin);
+  // Fase 2 (300 → 1300): la página se apaga de abajo arriba, 100 ms de escalón, cada parte 700 ms
+  const parts = ['.bar', '.lower', '.rows', '.head'];
+  parts.forEach((p, i) => A(q(r, p), [{opacity:1}, {opacity:0}], t0 + 300 + i * 100, RM ? 250 : 700, EASE.in));
+  // Fase 3 (1100 → 2000): la noche emerge. El Horizonte ya es la línea de Noche: no cambia.
+  A(q(r, '.clock'), [{opacity:0}, {opacity:1}], t0 + 1100, 900, EASE.out);
+  A(q(r, '.fades'), [{opacity:0}, {opacity:1}], t0 + 1250, 750, EASE.out);
+  A(q(r, '.hint'),  [{opacity:0}, {opacity:1}], t0 + 1400, 600, EASE.out);
+  A(q(r, '.more'),  [{opacity:0}, {opacity:1}], t0 + 1400, 600, EASE.out);
+  A(q(r, '.back'),  [{opacity:0}, {opacity:1}], t0 + 1400, 600, EASE.out);
+  // Vuelta: dedo quieto 600 ms (4,2 → 4,8 s); el contenido se atenúa a 0,4 mientras dura; háptica a los 600; suelta a 5,0 s
+  const tHold = 4200, hold = 800;
+  finger(r, 210, 560, tHold, hold);
+  const nightContent = ['.clock', '.fades', '.hint', '.more', '.back'];
+  nightContent.forEach(p => A(q(r, p), [{opacity:1}, {opacity:.4}], tHold, 600, EASE.lin));
+  // al soltar: la noche se va (0 → 500) y la página vuelve de arriba abajo (300 → 1500), el color al final (1000 → 1800)
+  const tUp = tHold + hold;
+  nightContent.forEach(p => A(q(r, p), [{opacity:.4}, {opacity:0}], tUp, 500, EASE.in));
+  ['.head', '.rows', '.lower', '.bar'].forEach((p, i) => A(q(r, p), [{opacity:0}, {opacity:1}], tUp + 300 + i * 100, RM ? 250 : 800, EASE.out));
+  A(q(r, '.line'), [{background:'#8A8A8E', height:'2px', opacity:1}, {background:'#F0C020', height:'2.5px', opacity:.9}], tUp + 1000, 800, EASE.out);
+  A(q(r, '.paint.rain'), [{opacity:0}, {opacity:.72}], tUp + 1000, 2000, EASE.inout);
+  A(q(r, '.halo'), [{opacity:0}, {opacity:1}], tUp + 1000, 800, EASE.lin);
+})();
+
+// ---- Línea de tiempo común
+const LEN = 8000;
+const tl = { t: 0, playing: !(T >= 0 && Q.has('t')), speed: 1, last: performance.now() };
+function seek(t) { tl.t = t; anims.forEach(a => { a.currentTime = t; }); document.getElementById('scrub').value = t; document.getElementById('tt').textContent = (t / 1000).toFixed(2).replace('.', ',') + ' s'; }
+anims.forEach(a => a.pause());
+if (Q.has('t')) { seek(T); }
+else {
+  function tick(now) { if (tl.playing) { tl.t = (tl.t + (now - tl.last) * tl.speed) % LEN; seek(tl.t); } tl.last = now; requestAnimationFrame(tick); }
+  requestAnimationFrame(tick);
+}
+document.getElementById('pp').onclick = () => { tl.playing = !tl.playing; document.getElementById('pp').textContent = tl.playing ? 'Pausa' : 'Reproducir'; };
+document.getElementById('scrub').oninput = e => { tl.playing = false; document.getElementById('pp').textContent = 'Reproducir'; seek(Number(e.target.value)); };
+document.getElementById('rm').checked = RM;
+document.getElementById('rm').onchange = e => { const u = new URL(location.href); if (e.target.checked) u.searchParams.set('rm', '1'); else u.searchParams.delete('rm'); location.href = u; };
+</script>
+</body>
+</html>
