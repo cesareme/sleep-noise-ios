@@ -1,0 +1,3 @@
+xoshiro256** vectores {1,2,3,4}: COINCIDEN
+colisiones de 64 bits entre 24 flujos x 2000000 salidas: 0 (esperado 0; por azar ~6.2e-05)
+periodo 2^256-1; un salto = 2^128 salidas = 2.2e+26 anos a 48 kHz y una salida por muestra

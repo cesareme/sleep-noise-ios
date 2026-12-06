@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Pigmento 2 · generador de referencia (antes / después)</title>
+<style>
+:root{--bg:#000;--hoja:#1C1C1E;--texto:#F2F2F2;--texto2:#A0A0A5;--texto3:#6E6E73;--indice:#F0C020;--hair:rgba(255,255,255,.14)}
+*{box-sizing:border-box}
+html,body{margin:0;background:#0b0b0c;color:var(--texto);font:14px/1.45 -apple-system,"SF Pro Text","Helvetica Neue",Helvetica,Arial,sans-serif}
+header{position:sticky;top:0;z-index:5;background:rgba(11,11,12,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--hair);padding:12px 20px;display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center}
+header h1{font-size:16px;margin:0 18px 0 0;font-weight:600;letter-spacing:.2px}
+header label{display:inline-flex;gap:8px;align-items:center;color:var(--texto2);font-size:13px}
+header input[type=range]{width:150px}
+.seg{display:inline-flex;border:1px solid var(--hair);border-radius:6px;overflow:hidden}
+.seg button{background:transparent;border:0;color:var(--texto2);padding:6px 12px;font:inherit;cursor:pointer}
+.seg button.on{background:#F2F2F2;color:#000}
+main{display:grid;grid-template-columns:repeat(auto-fill,minmax(422px,1fr));gap:28px 22px;padding:26px 20px 80px}
+figure{margin:0}
+figcaption{color:var(--texto2);font-size:12.5px;margin:8px 2px 0;line-height:1.4}
+figcaption b{color:var(--texto);font-weight:600}
+figcaption .m{display:block;color:var(--texto3);font-variant-numeric:tabular-nums;margin-top:3px}
+.phone{position:relative;width:402px;height:874px;background:#000;overflow:hidden;border-radius:0}
+body:not(.render) .phone{border-radius:44px;outline:1px solid #262628}
+.lienzo{position:absolute;inset:0;will-change:transform}
+.lienzo canvas{position:absolute;left:0;top:0;width:402px;height:874px}
+.velo{position:absolute;inset:0;pointer-events:none}
+.ui{position:absolute;inset:0;pointer-events:none;color:var(--texto)}
+.ui .sbar{position:absolute;top:18px;left:0;right:0;height:22px;font-size:15px;font-weight:600;padding:0 32px;display:flex;justify-content:space-between;align-items:center}
+.ui .sbar .r{display:flex;gap:6px}
+.ui .sbar .r i{display:block;width:18px;height:9px;border:1.3px solid var(--texto);border-radius:2.5px;position:relative;opacity:.95}
+.ui .sbar .r i::after{content:"";position:absolute;inset:1.5px;right:3px;background:var(--texto);border-radius:1px}
+.ui .nombre{position:absolute;top:84px;left:20px;right:20px;font-size:34px;font-weight:700;letter-spacing:-.4px;line-height:1.1}
+.ui .estado{position:absolute;top:128px;left:20px;right:20px;font-size:17px;color:var(--texto2)}
+.ui .hz{position:absolute;left:20px;right:20px;top:291px;height:2px;background:var(--indice);box-shadow:0 -3px 0 #000,0 3px 0 #000}
+.ui .fila{position:absolute;left:20px;right:20px;height:80px}
+.ui .fila .n{position:absolute;top:22px;left:0;font-size:20px;font-weight:600}
+.ui .fila .n span{font-weight:400;color:var(--texto2)}
+.ui .fila .v{position:absolute;top:24px;right:0;font-size:17px;color:var(--texto2);font-variant-numeric:tabular-nums}
+.ui .fila .lv{position:absolute;left:0;right:0;top:58px;height:1px;background:var(--hair)}
+.ui .fila .lv i{position:absolute;left:0;top:-1px;height:3px;background:var(--texto);display:block}
+.ui .opc{position:absolute;left:20px;right:20px;border-top:1px solid var(--hair)}
+.ui .opc .t{position:absolute;top:22px;left:0;font-size:17px}
+.ui .opc .val{position:absolute;top:22px;right:0;font-size:17px;color:var(--texto2)}
+.ui .bar{position:absolute;left:0;right:0;bottom:0;height:98px;border-top:1px solid var(--hair);display:flex;align-items:center;justify-content:space-between;padding:0 28px 14px}
+.ui .bar span{font-size:17px;color:var(--texto2)}
+.ui .bar .disc{width:62px;height:62px;border-radius:50%;border:1.5px solid var(--texto)}
+.ui .bar .disc::after{content:"";display:block;width:14px;height:18px;margin:21px auto 0;border-left:4px solid var(--texto);border-right:4px solid var(--texto)}
+/* lámina de bandas de Mezclas */
+.mezclas{position:relative;width:402px;height:874px;background:var(--hoja);overflow:hidden}
+.mezclas h3{position:absolute;top:60px;left:20px;margin:0;font-size:28px;font-weight:700}
+.mezclas .sec{position:absolute;left:20px;font-size:13px;letter-spacing:.6px;color:var(--texto2);font-weight:600}
+.mezclas .f{position:absolute;left:0;right:20px;height:72px}
+.mezclas .f canvas{position:absolute;left:0;top:0;width:64px;height:72px}
+.mezclas .f .n{position:absolute;left:84px;top:14px;font-size:20px;font-weight:600}
+.mezclas .f .s{position:absolute;left:84px;top:42px;font-size:15px;color:var(--texto2)}
+.mezclas .f .h{position:absolute;left:84px;right:0;bottom:0;height:1px;background:var(--hair)}
+body.render{background:#000}
+body.render header,body.render main>figure:not(.target){display:none}
+body.render main{display:block;padding:0}
+body.render figure.target figcaption{display:none}
+</style>
+</head>
+<body>
+<header>
+  <h1>Pigmento 2 · referencia</h1>
+  <div class="seg" id="modo"><button data-m="before">Antes (motor 1.0)</button><button data-m="after" class="on">Después (Pigmento 2)</button></div>
+  <label><input type="checkbox" id="ui" checked> interfaz y velo</label>
+  <label><input type="checkbox" id="mov" checked> movimiento</label>
+  <label><input type="checkbox" id="tide"> Marea</label>
+  <label>hora <input type="range" id="hora" min="12" max="21" step="0.25" value="18"> <span id="horav">18:00</span></label>
+  <label>nivel <input type="range" id="lvl" min="0" max="100" value="55"></label>
+  <label style="color:var(--texto3)">añade <code>?scene=rosaLluvia&amp;mode=after&amp;hora=18</code> para un render aislado · <code>?sheet=bands</code> para las bandas de Mezclas</label>
+</header>
+<main id="grid"></main>
+<script>
+// =====================================================================
+// 0. Utilidades comunes (las mismas del motor 1.0: LCG, FNV-1a, ruido)
+// =====================================================================
+function rng(seed){let s=seed>>>0;return()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296;}}
+function noise2(R){const g=[];for(let i=0;i<64*64;i++)g.push(R());const f=t=>t*t*(3-2*t);
+  return(x,y)=>{const xi=Math.floor(x)&63,yi=Math.floor(y)&63,xf=x-Math.floor(x),yf=y-Math.floor(y);
+    const a=g[yi*64+xi],b=g[yi*64+((xi+1)&63)],c=g[((yi+1)&63)*64+xi],d=g[((yi+1)&63)*64+((xi+1)&63)];
+    const u=f(xf),v=f(yf);return (a*(1-u)+b*u)*(1-v)+(c*(1-u)+d*u)*v;}}
+function hash(str){let h=2166136261;for(const ch of str){h^=ch.charCodeAt(0);h=Math.imul(h,16777619);}return h>>>0;}
+function hex2rgb(h){return[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)]}
+function rgba(h,a){const[r,g,b]=hex2rgb(h);return`rgba(${r},${g},${b},${a})`}
+function mix(h1,h2,t){const a=hex2rgb(h1),b=hex2rgb(h2);return"#"+a.map((v,i)=>Math.round(v+(b[i]-v)*t).toString(16).padStart(2,"0")).join("")}
+function pick(R,wts){let s=0;const tot=wts.reduce((a,b)=>a+b,0),r=R()*tot;for(let i=0;i<wts.length;i++){s+=wts[i];if(r<s)return i;}return wts.length-1;}
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const sstep=(a,b,x)=>{const t=clamp((x-a)/(b-a),0,1);return t*t*t*(t*(t*6-15)+10);}; // smootherstep
+function lin(c){c/=255;return c<=0.04045?c/12.92:Math.pow((c+0.055)/1.055,2.4)}
+function lum(h){const[r,g,b]=hex2rgb(h);return 0.2126*lin(r)+0.7152*lin(g)+0.0722*lin(b)}
+const contrast=(a,b)=>{const x=lum(a),y=lum(b);return (Math.max(x,y)+0.05)/(Math.min(x,y)+0.05)};
+
+// Listón del motor 1.0 (empaste por gradiente de parada doble, perpendicular al trazo)
+function ribbon(ctx,pts,w,light,base,alpha,taper){
+  if(pts.length<2)return;
+  const L=[],Rr=[];
+  for(let i=0;i<pts.length;i++){
+    const p=pts[i],q=pts[Math.min(i+1,pts.length-1)],o=pts[Math.max(i-1,0)];
+    let dx=q.x-o.x,dy=q.y-o.y;const len=Math.hypot(dx,dy)||1;dx/=len;dy/=len;
+    const t=i/(pts.length-1),prof=taper?(1-0.78*t):0.35+0.65*Math.sin(Math.PI*Math.min(1,t*1.25))*(1-0.25*t);
+    const hw=w*prof*0.5;L.push({x:p.x-dy*hw,y:p.y+dx*hw});Rr.push({x:p.x+dy*hw,y:p.y-dx*hw});
+  }
+  const a=pts[0],b=pts[pts.length-1];const nx=-(b.y-a.y),ny=b.x-a.x,nl=Math.hypot(nx,ny)||1;
+  const m={x:(a.x+b.x)/2,y:(a.y+b.y)/2};
+  const g=ctx.createLinearGradient(m.x-nx/nl*w/2,m.y-ny/nl*w/2,m.x+nx/nl*w/2,m.y+ny/nl*w/2);
+  g.addColorStop(0,rgba(light,alpha));g.addColorStop(0.38,rgba(light,alpha));g.addColorStop(0.38,rgba(base,alpha));
+  g.addColorStop(0.88,rgba(base,alpha));g.addColorStop(0.88,`rgba(0,0,0,${alpha*0.35})`);g.addColorStop(1,`rgba(0,0,0,${alpha*0.35})`);
+  ctx.beginPath();ctx.moveTo(L[0].x,L[0].y);for(const p of L)ctx.lineTo(p.x,p.y);for(let i=Rr.length-1;i>=0;i--)ctx.lineTo(Rr[i].x,Rr[i].y);ctx.closePath();ctx.fillStyle=g;ctx.fill();
+}
+function grain(ctx,W,H,R,alpha,top=0,bottom=H){for(let i=0;i<W*(bottom-top)/40;i++){ctx.fillStyle=`rgba(${R()>.5?255:0},${R()>.5?255:0},${R()>.5?255:0},${alpha})`;ctx.fillRect(R()*W,top+R()*(bottom-top),1,1);}}
+function strokeNoise(x,y,ang,len,steps,R,dev){const pts=[{x,y}];let a=ang;for(let i=1;i<=steps;i++){a+=(R()-.5)*dev;x+=Math.cos(a)*len/steps;y+=Math.sin(a)*len/steps;pts.push({x,y});}return pts;}
+function strokeFlow(x,y,len,steps,field,scale,drift){const pts=[{x,y}];let prev=null;for(let i=1;i<=steps;i++){const e=0.5;
+  const dzdx=(field(x/scale+e/scale,y/scale)-field(x/scale-e/scale,y/scale))/(2*e),dzdy=(field(x/scale,y/scale+e/scale)-field(x/scale,y/scale-e/scale))/(2*e);
+  let a=Math.atan2(-dzdx,dzdy);a=Math.atan2(Math.sin(a)*0.55,Math.cos(a)*0.55+1.0)+drift;if(prev!==null){let d=a-prev;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;a=prev+Math.max(-0.3,Math.min(0.3,d));}prev=a;
+  x+=Math.cos(a)*len/steps;y+=Math.sin(a)*len/steps;pts.push({x,y});}return pts;}
+
+// =====================================================================
+// 1. ANTES · motor 1.0 (paintMix de camino-lienzo.html, tal cual lo porta PaintScene.swift)
+// =====================================================================
+const PAL1 = {
+ blanco:["#E3E0D8","#A9B8C6","#5E6B78"], rosa:["#F3D2B8","#E8A598","#C77B8A","#7A4A5E"], marron:["#D9A66B","#B07A4A","#7A4E2E","#4A3222"],
+ lluvia:["#B9CDD9","#7FA7C9","#4A6B8A","#2E4A5E"], ventilador:["#D7DBE0","#B8BFC9","#7C8794","#4F5862"], oceano:["#CFE7E0","#3FA7B0","#1F6F8B","#0F3C56"],
+ trueno:["#C9C4E8","#8E7FB8","#6A5A8E","#3A3250"], hoguera:["#FFB15C","#F08A24","#D9442B","#5A2A14"], arroyo:["#BFE3C8","#5FB08A","#2F7A5A","#1E4A3A"],
+ viento:["#E8E0C4","#C9C2A8","#8FA07A","#5F6B55"], cabina:["#D6CFC8","#B9A9A0","#8A7F96","#5B5566"]};
+const CAMPOS=new Set(["blanco","rosa","marron","cabina","ventilador"]);
+const DENS={blanco:32,rosa:70,marron:160,lluvia:55,ventilador:60,oceano:48,trueno:110,hoguera:120,arroyo:120,viento:70,cabina:220};
+const PESOS={blanco:[1,4,6],rosa:[1,3,5,5],marron:[1,3,5,4],lluvia:[1,3,5,6],ventilador:[1,3,5,6],oceano:[1,3,6,5],trueno:[0,1,4,9],hoguera:[2,3,3,1],arroyo:[1,3,5,3],viento:[1,4,5,3],cabina:[1,3,6,4]};
+const W=402,H=874,HZ=292;
+// Geometría 1.0 (PaintScene.swift): ventana 240 centrada en el Horizonte, banda de 120 que termina 20 pt bajo él
+const WIN1={top:HZ-120,bottom:HZ+120}, BAND1={top:HZ+20-120,bottom:HZ+20};
+function makeGen1(key,R,band){
+  const f=noise2(R),g=noise2(R);const F=(x,y)=>f(x,y)+.5*g(x*2,y*2);const cx=W*1.25,cy=H*.95;
+  const spanY=()=>-20+R()*(H+40);
+  return {
+    blanco:()=>({pts:strokeNoise(R()*W,spanY(),R()*6.28,6+R()*4,3,R,.4),w:3+R(),a:.85}),
+    rosa:()=>({pts:strokeNoise(R()*W,spanY(),(R()-.5)*.7,10+R()*8,4,R,.5),w:4+R()*2,a:.9}),
+    marron:()=>({pts:strokeNoise(R()*W-10,spanY(),(R()-.5)*.5,22+R()*18,6,R,.3),w:7+R()*3,a:.9}),
+    lluvia:()=>({pts:strokeNoise(R()*(W+40)-20,spanY(),72*Math.PI/180+(R()-.5)*.2,18+R()*16,6,R,.25),w:2+R(),a:.85}),
+    ventilador:()=>{const r=60+R()*(W*1.4),a0=Math.PI*.95+R()*Math.PI*.55,da=(24+R()*24)/r;const pts=[];for(let s=0;s<=8;s++){const a=a0+da*s/8+(R()-.5)*.015;pts.push({x:cx+Math.cos(a)*r,y:cy+Math.sin(a)*r});}return{pts,w:3+R()*2,a:.85}},
+    oceano:()=>({pts:strokeFlow(R()*W,spanY(),18+R()*18,8,F,70,0.12),w:5+R()*3,a:.9}),
+    trueno:()=>({pts:strokeNoise(R()*W-10,spanY(),(R()-.5)*.3,16+R()*14,5,R,.3),w:5+R()*2,a:.9}),
+    hoguera:()=>{const x0=R()*W,y0=band.top+40+R()*(band.bottom-band.top+120),d=Math.abs(x0-W/2)/(W*.5);
+      const len=(30+R()*60)*(d<.4?1:.7);const black=R()<.30;
+      const k=d<.4?(R()<.55?1:0):d<.7?(R()<.6?2:1):(R()<.7?3:2);
+      return{pts:strokeNoise(x0,y0,-Math.PI/2+(R()-.5)*.5,len,8,R,.45),w:black?6+R()*6:8+R()*6,a:.92,k,black,taper:true}},
+    arroyo:()=>{const y0=spanY(),x0=R()*W-40,len=40+R()*50,ph=R()*6.28,amp=3+R()*5;const pts=[];for(let s=0;s<=10;s++)pts.push({x:x0+len*s/10,y:y0+Math.sin(ph+s*1.9)*amp});return{pts,w:3+R()*2,a:.9}},
+    viento:()=>({pts:strokeNoise(R()*W-60,spanY(),(R()-.5)*.35,60+R()*80,10,R,.12),w:1.5+R(),a:.8}),
+    cabina:()=>({pts:strokeNoise(R()*W-80,spanY(),0,80+R()*120,8,R,.05),w:6+R()*6,a:.85}),
+  }[key];
+}
+function paintBefore(cv,layers,seed){
+  const ctxs=[cv.seca,cv.viva].map(c=>c.getContext("2d"));
+  const R=rng(seed),win=WIN1,band=BAND1;
+  const active=layers.filter(l=>l.level>0),total=active.reduce((a,l)=>a+l.level,0)||1;
+  const dom=active.slice().sort((a,b)=>b.level-a.level)[0],domc=PAL1[dom.key];
+  ctxs.forEach(c=>{c.save();c.beginPath();c.rect(0,win.top,W,win.bottom-win.top);c.clip();});
+  const g=ctxs[0].createLinearGradient(0,win.top,0,win.bottom);g.addColorStop(0,"rgba(0,0,0,0)");g.addColorStop(.5,rgba(domc[domc.length-1],.55));g.addColorStop(1,"rgba(0,0,0,0)");
+  ctxs[0].fillStyle=g;ctxs[0].fillRect(0,win.top,W,win.bottom-win.top);grain(ctxs[0],W,H,R,.06);
+  const keepAt=y=>{const d=y<band.top?band.top-y:y>band.bottom?y-band.bottom:0;return Math.max(.25,1-.75*d/120);};
+  const order=active.slice().sort((a,b)=>(CAMPOS.has(a.key)?0:1)-(CAMPOS.has(b.key)?0:1)||a.level-b.level);
+  const strokes=[];
+  for(const l of order){
+    const share=l.level/total,n=Math.round((W*H/DENS[l.key])*share*1.15),gen=makeGen1(l.key,R,band),c=PAL1[l.key],wts=PESOS[l.key];
+    for(let i=0;i<n;i++){const s=gen();let k=s.k!==undefined?s.k:pick(R,wts);const y=s.pts[0].y;if(y<win.top-20||y>win.bottom+20)continue;if(R()>keepAt(y))continue;
+      strokes.push({key:l.key,pts:s.pts,w:s.w,a:s.a,k,c,black:!!s.black,taper:!!s.taper,live:!s.black&&R()<.18});}
+    if(l.key==="trueno"){let x=W*.35+R()*W*.3,y=band.top-6;const pts=[{x,y}];for(let s=0;s<5;s++){x+=(R()-.5)*34;y+=(band.bottom-band.top)*.22+R()*8;pts.push({x,y});}
+      strokes.push({key:"trueno",pts,w:3.5,a:.95,k:1,c:PAL1.trueno,live:false,grieta:true});}
+  }
+  const kmin=c=>Math.min(2,c.length-1),touches=pts=>pts.some(p=>p.y>=band.top-8&&p.y<=band.bottom+8);
+  for(const s of strokes){if(s.grieta)continue;if(s.black){ribbon(ctxs[0],s.pts,s.w,"#000000","#000000",.85,true);continue;}
+    const km=kmin(s.c),k=Math.max(km,s.k);ribbon(ctxs[s.live?1:0],s.pts,s.w,s.c[Math.max(km,k-1)],s.c[k],s.a,s.taper);}
+  const offs=[0,1].map(()=>{const c=document.createElement("canvas");c.width=cv.seca.width;c.height=cv.seca.height;const x=c.getContext("2d");x.scale(DPR,DPR);return {cv:c,c:x};});
+  for(const s of strokes){if(!touches(s.pts))continue;if(s.black){ribbon(offs[0].c,s.pts,s.w,"#000000","#000000",.85,true);continue;}
+    ribbon(offs[s.live?1:0].c,s.pts,s.w,s.c[Math.max(0,s.k-1)],s.c[s.k],s.a,s.taper);}
+  for(let i=0;i<2;i++){const c=offs[i].c;c.globalCompositeOperation="destination-in";const m=c.createLinearGradient(0,band.top-14,0,band.bottom+14);
+    m.addColorStop(0,"rgba(0,0,0,0)");m.addColorStop(26/(band.bottom-band.top+28),"rgba(0,0,0,1)");m.addColorStop(1-26/(band.bottom-band.top+28),"rgba(0,0,0,1)");m.addColorStop(1,"rgba(0,0,0,0)");
+    c.fillStyle=m;c.fillRect(0,band.top-14,W,band.bottom-band.top+28);c.globalCompositeOperation="source-over";ctxs[i].drawImage(offs[i].cv,0,0,W,H);}
+  ctxs[0].fillStyle=rgba(domc[domc.length-1],.4);ctxs[0].fillRect(0,HZ-12,W,24);
+  ctxs.forEach(c=>c.restore());
+  return strokes.length;
+}
+// Velo 1.0 (PaintVeil.swift): 35 % en el Horizonte, 75 % en los bordes, recto; 80 % en la franja de 24; 96 % bajo las filas
+function veilBefore(y){const rowsTop=HZ+28;if(y<WIN1.top||y>=WIN1.bottom)return 1;if(y>=rowsTop)return .96;const d=Math.abs(y-HZ);if(d<=12)return .80;return .35+.40*Math.min(1,d/120);}
+
+// =====================================================================
+// 2. DESPUÉS · Pigmento 2
+// =====================================================================
+// Paleta 2: cinco tintas por textura: luz, media, base, oscura, sombra. La sombra es pigmento casi negro
+// (Y 0,003 a 0,01): la oscuridad de la pintura tiene color, no es el negro de la página.
+const PAL2 = {
+ blanco:   {n:"Blanco",     c:["#EDE9DF","#B9C4CE","#6E7B88","#2C333B","#0C0E11"]},
+ rosa:     {n:"Rosa",       c:["#F6D6BC","#E9A392","#B86F7E","#5A3544","#150C10"]},
+ marron:   {n:"Marrón",     c:["#E0AC6C","#B47A46","#7A4C2C","#3A2416","#110A06"]},
+ lluvia:   {n:"Lluvia",     c:["#C8DAE4","#86ADCC","#456685","#22384A","#0A1119"]},
+ ventilador:{n:"Ventilador",c:["#DEE2E6","#B5BCC6","#76818E","#3A414A","#0F1114"]},
+ oceano:   {n:"Océano",     c:["#D6EEE7","#45B3B8","#1C6F88","#0B3A50","#04141D"]},
+ trueno:   {n:"Trueno",     c:["#D2CCEE","#8F80BA","#5D4F80","#2D2740","#0D0B14"]},
+ hoguera:  {n:"Hoguera",    c:["#FFC076","#F5902A","#D2452A","#4E2412","#170A04"]},
+ arroyo:   {n:"Arroyo",     c:["#C7E8CF","#62B58E","#2C7756","#163A2C","#060F0B"]},
+ viento:   {n:"Viento",     c:["#EDE5C9","#CBC3A8","#8C9C78","#4C5644","#121410"]},
+ cabina:   {n:"Cabina",     c:["#DBD4CC","#BBAB9F","#857A92","#443F4D","#110F13"]},
+};
+// Geometría 2: la ventana sube 170 pt sobre el Horizonte y baja hasta la primera fila; se disuelve, no se corta.
+const G2={top:HZ-170,bottom:HZ+40,hz:HZ,rowsTop:HZ+28,textBottom:129};
+// Velo 2: 30 % en el Horizonte, 92 % en el borde alto con curva cuadrática; sin franja de 24; 96 % bajo texto, con rampa.
+function veilAfter(y,o={}){
+  const centre=.30+(o.dusk||0)*.35;
+  if(y>=G2.rowsTop)return .96;
+  if(y<G2.textBottom)return .96;
+  const d=Math.min(1,Math.abs(y-HZ)/(HZ-G2.top));
+  let v=centre+(.92-centre)*d*d;
+  if(y<G2.textBottom+20){const t=(y-G2.textBottom)/20;v=.96+(v-.96)*t;}
+  if(y>HZ){v=Math.max(v,centre+(.80-centre)*Math.min(1,(y-HZ)/28));}
+  return v;
+}
+// Tope de luminancia (lenguaje §5): ningún píxel tras velo supera Y 0,28. Se garantiza por construcción:
+// la capa de luz de la masa se pinta a alfa k = 0,28 / (Y_luz · (1 − velo_centro)).
+const Y_CAP=0.28;
+// Una sola fórmula, la de paleta2.md y del documento 13 §2.3: k = 0,28 / (Y_luz · 0,70). El factor 1,35 que llevaba antes para
+// compensar el solape incompleto de los trazos se retiró en la corrección del 06-12-2026: con él el pico solo quedaba bajo 0,28 por azar
+// de la semilla. El pico real se mide sobre el render, no se supone.
+function lightAlpha(pal,dusk){const y=lum(pal.c[0]);return clamp(Y_CAP/(y*0.70),0,1)*(1-.6*dusk);}
+
+// --- primitivas nuevas ---
+// listón plano (veladura): sin empaste, para la atmósfera
+function ribbonFlat(ctx,pts,w,color,alpha){
+  if(pts.length<2)return;const L=[],Rr=[];
+  for(let i=0;i<pts.length;i++){const p=pts[i],q=pts[Math.min(i+1,pts.length-1)],o=pts[Math.max(i-1,0)];let dx=q.x-o.x,dy=q.y-o.y;const len=Math.hypot(dx,dy)||1;dx/=len;dy/=len;
+    const t=i/(pts.length-1),prof=.12+.88*Math.pow(Math.sin(Math.PI*t),.8);const hw=w*prof*.5;L.push({x:p.x-dy*hw,y:p.y+dx*hw});Rr.push({x:p.x+dy*hw,y:p.y-dx*hw});}
+  ctx.beginPath();ctx.moveTo(L[0].x,L[0].y);for(const p of L)ctx.lineTo(p.x,p.y);for(let i=Rr.length-1;i>=0;i--)ctx.lineTo(Rr[i].x,Rr[i].y);ctx.closePath();ctx.fillStyle=rgba(color,alpha);ctx.fill();
+}
+// borde roto: puntos de a a b desplazados en perpendicular con ruido 1D (bordes decididos pero no rectos)
+function ragged(R,a,b,n,amp,bias=0){const pts=[];const dx=b.x-a.x,dy=b.y-a.y,len=Math.hypot(dx,dy)||1,nx=-dy/len,ny=dx/len;let off=0;
+  for(let i=0;i<=n;i++){const t=i/n;off+=(R()-.5)*amp*.9;off*=.75;const o=off+bias*Math.sin(Math.PI*t);pts.push({x:a.x+dx*t+nx*o,y:a.y+dy*t+ny*o});}return pts;}
+function poly(ctx,pts,fill){ctx.beginPath();ctx.moveTo(pts[0].x,pts[0].y);for(const p of pts)ctx.lineTo(p.x,p.y);ctx.closePath();ctx.fillStyle=fill;ctx.fill();}
+// gradiente de pigmento con escalón (transición suave entre tintas, pero un borde decidido donde cambia de tinta)
+function pigmentGradient(ctx,x0,y0,x1,y1,stops){const g=ctx.createLinearGradient(x0,y0,x1,y1);for(const s of stops)g.addColorStop(s[0],s[1]);return g;}
+// campo de foco: 1 en el foco, 0 lejos (elipse rx, ry), con smootherstep: no es un blur, es dónde hay materia
+function focusField(fx,fy,rx,ry){return(x,y)=>{const d=Math.hypot((x-fx)/rx,(y-fy)/ry);return 1-sstep(0,1,d);};}
+// disolución vertical de la ventana (destination-in): nace del negro arriba, muere bajo el Horizonte
+function dissolve(ctx,top,bottom,up=70,down=36){ctx.save();ctx.globalCompositeOperation="destination-in";const g=ctx.createLinearGradient(0,top,0,bottom);
+  const n=24;for(let i=0;i<=n;i++){const y=top+(bottom-top)*i/n;const a=sstep(top,top+up,y)*(1-sstep(bottom-down,bottom,y));g.addColorStop(i/n,`rgba(0,0,0,${a})`);}
+  ctx.fillStyle=g;ctx.fillRect(0,top-2,W,bottom-top+4);ctx.restore();}
+
+// --- atmósfera: veladuras anchas de sombra a oscura, con un claro hacia el foco; dos fases para la deriva ---
+function atmosphere(ctx,R,pal,G,dir,focus,phase,strength=1){
+  const f=noise2(R);const c=pal.c;const n=170;
+  ctx.save();ctx.beginPath();ctx.rect(0,G.top,W,G.bottom-G.top);ctx.clip();
+  // suelo de sombra: la pintura nunca es negro puro dentro de la ventana
+  ctx.fillStyle=rgba(c[4],.9);ctx.fillRect(0,G.top,W,G.bottom-G.top);
+  for(let i=0;i<n;i++){
+    const x=-120+R()*(W+240),y=G.top-30+R()*(G.bottom-G.top+60);
+    const ang=dir+(R()-.5)*.14,len=160+R()*200,w=34+R()*60;
+    const t=clamp(f(x/190+phase,y/120+phase*.3)*.75+focus(x,y)*.55*strength-.15,0,1);
+    const col=t<.55?mix(c[4],c[3],t/.55):mix(c[3],c[2],(t-.55)/.45);
+    ribbonFlat(ctx,strokeNoise(x,y,ang,len,6,R,.06),w,col,.09+.07*t);
+  }
+  grain(ctx,W,H,R,.045,G.top,G.bottom);
+  ctx.restore();
+}
+
+// veladura: n pinceladas anchas de alfa baja cuya tinta sube con el campo (sombra → oscura → base → media); la suma es un
+// gradiente de pigmento con grano direccional y sin bordes visibles. Es la herramienta de la profundidad y del calor.
+function wash(ctx,R,c,G,field,n,dir,aMax,lift=0){
+  for(let i=0;i<n;i++){const x=R()*(W+120)-60,y=G.top+10+R()*(G.hz-G.top-10);const f=clamp(field(x,y)+lift,0,1);if(R()>f*.9+.05)continue;
+    const t=f*3;const i0=Math.min(3,Math.floor(t)),u=t-i0;const col=mix(c[4-i0],c[Math.max(0,3-i0)],u);
+    ribbonFlat(ctx,strokeNoise(x,y,dir+(R()-.5)*.14,90+R()*110,6,R,.05),26+R()*30,col,aMax*(.4+.6*f));}
+}
+// --- masas y detalle por motivo ---
+// Cada función recibe {seca, viva} (contextos), R, la paleta, la geometría G, el foco {fx, fy, side} y la fuerza k (0..1).
+// La capa viva lleva la luz de la masa (respira con el RMS); la seca, cuerpo y detalle.
+const MOTIF2={
+
+
+ lluvia(ctxs,R,pal,G,F,k,o={}){
+  // dirección y ritmo, sin forma: un aguacero de hilos finos a 80° cuya luz se concentra en un haz y se apaga en el resto
+  const c=pal.c,ang=80*Math.PI/180;const top=G.top+4,bot=G.hz-5;
+  const field=focusField(F.fx,G.hz-50,o.muted?130:70+24*k,o.muted?110:170);
+  if(!o.muted)wash(ctxs.seca,R,c,G,focusField(F.fx,G.hz-70,120,150),120,ang,.10);
+  const n=o.muted?170:1000;
+  for(let i=0;i<n;i++){const x=R()*(W+60)-30,y=top-30+R()*(bot-top);const len=Math.min(70+R()*140,bot-y-2);if(len<14)continue;const f=field(x+len*.09,y+len*.5);const keep=o.muted?f*.6+.06:f*.97+.03;if(R()>keep)continue;
+    const kk=o.muted?(f>.7&&R()<.3?2:3):(f>.78&&R()<.55?0:f>.5?1:f>.22?2:3);
+    const w=kk===0?1.8+R()*1.2:kk===1?1.6+R()*1.2:1.3+R()*1.2;const alpha=o.muted?.3+.25*f:(kk<=1?.55+.4*f:.3+.3*f);
+    ribbon(kk<=1?ctxs.viva:ctxs.seca,strokeNoise(x,y,ang+(R()-.5)*.016,len,4,R,.01),w,c[kk],c[Math.min(4,kk+1)],alpha,false);}
+  if(!o.muted)for(let i=0;i<200;i++){const x=F.fx+(R()-.5)*240,y=bot-22+R()*20;if(R()>field(x,y-30))continue;ctxs.seca.fillStyle=rgba(R()<.35?c[1]:c[2],.4);ctxs.seca.fillRect(x,y,1.2,1.2);}
+ },
+
+ rosa(ctxs,R,pal,G,F,k){
+  // calor bajo: una veladura cálida alrededor del foco, coral sobre ciruela; ninguna forma suelta
+  const c=pal.c;wash(ctxs.seca,R,c,G,focusField(F.fx,G.hz-40,190+40*k,70),260,0,.09,.05);
+  wash(ctxs.viva,R,c,G,focusField(F.fx,G.hz-36,110,40),60,0,.08,.15);
+ },
+
+ marron(ctxs,R,pal,G,F,k){
+  // muro: cuatro estratos largos y rectos, un tramo iluminado cerca del foco, y veladuras largas por encima
+  const c=pal.c;const ys=[G.hz-90,G.hz-64,G.hz-40,G.hz-16],hs=[16,20,22,13];
+  for(let s=0;s<4;s++){const y=ys[s],h=hs[s]+R()*3,slope=(R()-.5)*.02;
+    const a={x:-10,y:y+(-10-F.fx)*slope},b={x:W+10,y:y+(W+10-F.fx)*slope};
+    const topE=ragged(R,a,b,30,h*.12),botE=ragged(R,{x:a.x,y:a.y+h},{x:b.x,y:b.y+h},30,h*.1).reverse();
+    const lit=s===2||s===1;const x0=F.fx-180,x1=F.fx+180;
+    const g=pigmentGradient(ctxs.seca,x0,0,x1,0,lit?[[0,rgba(c[3],.8)],[.3,rgba(c[2],.8)],[.5,rgba(c[1],.8)],[.7,rgba(c[2],.8)],[1,rgba(c[3],.8)]]:[[0,rgba(c[3],.8)],[.5,rgba(c[2],.65)],[1,rgba(c[3],.8)]]);
+    poly(ctxs.seca,[...topE,...botE],g);
+    if(lit){const lg=pigmentGradient(ctxs.viva,F.fx-130,0,F.fx+130,0,[[0,rgba(c[0],0)],[.35,rgba(c[0],.65)],[.5,rgba(c[0],.8)],[.65,rgba(c[0],.65)],[1,rgba(c[0],0)]]);
+      poly(ctxs.viva,[...topE.map(p=>({x:p.x,y:p.y+2})),...botE.map(p=>({x:p.x,y:p.y-h*.5}))],lg);}
+  }
+  for(let i=0;i<90;i++){const y=G.hz-100+R()*96,x=R()*W-100,len=120+R()*200;const d=Math.abs(x+len/2-F.fx)/(W*.6);
+    ribbonFlat(ctxs.seca,strokeNoise(x,y,(R()-.5)*.02,len,8,R,.015),8+R()*10,d<.35?c[2]:c[3],.18+.14*(1-d));}
+  grain(ctxs.seca,W,H,R,.05,G.hz-100,G.hz);
+ },
+
+ hoguera(ctxs,R,pal,G,F,k){
+  // una brasa, no una hoguera dibujada: calor que sube de un punto bajo en una columna ancha y rota, y se apaga
+  const c=pal.c;const cx=F.fx,cy=G.hz-18;
+  wash(ctxs.seca,R,c,G,focusField(cx,cy-30,170,120),200,-Math.PI/2,.09,.0);
+  const n=5+Math.round(R()*2);
+  for(let i=0;i<n;i++){const u=(i+.5)/n-.5;const x0=cx+u*60+(R()-.5)*8,y0=cy+2;const len=(60+R()*70)*(1-.6*Math.abs(u))+16;const w=30+R()*20;
+    const pts=strokeNoise(x0,y0,-Math.PI/2+u*.6+(R()-.5)*.3,len,8,R,.7);
+    ribbonFlat(ctxs.seca,pts,w,c[2],.22);ribbon(ctxs.seca,pts.slice(0,6),w*.7,c[2],c[3],.35,true);ribbon(ctxs.seca,pts.slice(0,4),w*.55,c[1],c[2],.45,true);
+    if(Math.abs(u)<.25)ribbon(ctxs.viva,pts.slice(0,3),w*.4,c[0],c[1],.6,true);}
+  // la lente de calor: pinceladas horizontales cortas que se suman en un óvalo; llama clara solo en el centro
+  for(let i=0;i<70;i++){const a=R()*6.28,r=Math.sqrt(R());const x=cx+Math.cos(a)*r*56,y=cy+Math.sin(a)*r*11;const kk=r<.25?0:r<.65?1:2;
+    ribbon(kk===0?ctxs.viva:ctxs.seca,strokeNoise(x-8,y,(R()-.5)*.2,12+R()*12,3,R,.2),5+R()*4,c[kk],c[kk+1],kk===0?.7:.5,false);}
+  for(let i=0;i<9;i++){const x=cx-10+R()*40+R()*R()*70,y=cy-40-R()*120;const sz=1.4+R()*1.4;ctxs.viva.fillStyle=rgba(R()<.5?c[0]:c[1],.45+R()*.45);ctxs.viva.fillRect(x,y,sz,sz);}
+ },
+
+ oceano(ctxs,R,pal,G,F,k){
+  // una sola cresta hecha de pinceladas largas y paralelas, que viene del borde, se levanta y se deshace; debajo, el cuerpo oscuro del mar
+  const c=pal.c;const mirror=F.side<0;const dirx=mirror?-1:1;
+  const y0=G.hz-58,ph=R()*6.28,xEnd=F.fx+dirx*(100+30*k);const x0=mirror?W+30:-30;
+  const crest=t=>y0+8*Math.sin(t*4+ph)-t*10-14*Math.sin(Math.PI*Math.min(1,t*1.2));
+  const f=noise2(R),g2=noise2(R);const Fd=(x,y)=>f(x,y)+.5*g2(x*2,y*2);
+  for(let i=0;i<110;i++){const x=R()*W,y=y0+4+R()*(G.hz-y0-4);const d=Math.abs(x-F.fx)/(W*.8);if(R()<d*.7)continue;
+    ribbonFlat(ctxs.seca,strokeFlow(x,y,90+R()*110,10,Fd,120,mirror?Math.PI-.06:.06),10+R()*12,R()<.6?c[2]:c[3],.16+.16*(1-d));}
+  for(let i=0;i<26;i++){const x=R()*W,y=y0+6+R()*(G.hz-y0-8);const d=Math.abs(x-F.fx)/(W*.8);if(R()<d*.8)continue;
+    ribbon(ctxs.seca,strokeFlow(x,y,80+R()*80,10,Fd,120,mirror?Math.PI-.06:.06),7+R()*6,c[2],c[3],.3+.25*(1-d),false);}
+  for(let i=0;i<40;i++){const x=R()*W,y=G.top+30+R()*(y0-G.top-50);ribbonFlat(ctxs.seca,strokeFlow(x,y,100+R()*100,10,Fd,150,.03),14+R()*14,c[3],.16);}
+  const sh=[];for(let i=0;i<=30;i++){const t=i/30;sh.push({x:x0+(xEnd-x0)*t,y:crest(t)+12,t});}
+  poly(ctxs.seca,[...sh,...sh.slice().reverse().map(p=>({x:p.x,y:p.y+28*(1-sstep(.6,1,p.t))}))],rgba(c[4],.5));
+  for(let i=0;i<80;i++){const t0=R()*.85;const len=(100+R()*130)/Math.abs(xEnd-x0);const off=(R()-.5)*22;const up=off<0;const tEnd=.9+R()*.28;
+    const pts=[];for(let s=0;s<=8;s++){const t=Math.min(tEnd,t0+len*s/8);pts.push({x:x0+(xEnd-x0)*t,y:crest(t)+off*(1-.3*t)});}
+    const kk=up&&R()<.6?0:up?1:R()<.5?1:2;
+    ribbon(kk===0?ctxs.viva:ctxs.seca,pts,6+R()*7,c[kk],c[kk+1],(kk===0?.75:.6)*(1-.4*t0),false);}
+  // la rompiente: toques planos y alargados más allá del final, que se van apagando
+  for(let i=0;i<16;i++){const u=R();const x=xEnd+dirx*(u*u*150),y=crest(1)-8+(R()-.5)*14+u*10;const len=20+R()*30;
+    ribbonFlat(u<.5?ctxs.viva:ctxs.seca,strokeNoise(x,y,(R()-.5)*.1,len,4,R,.05),2+R()*2,u<.5?c[0]:c[1],.7-.55*u);}
+ },
+ viento(ctxs,R,pal,G,F,k,o={}){
+  const c=pal.c;const muted=o.muted;const n=muted?5:8;
+  for(let i=0;i<n;i++){const y=G.top+30+R()*(G.hz-G.top-70),x=R()*W*.5-100,len=240+R()*220;const near=1-Math.abs(y-(G.hz-60))/120;
+    const light=!muted&&near>.5&&R()<.6;
+    ribbon(light?ctxs.viva:ctxs.seca,strokeNoise(x,y,(R()-.5)*.1,len,14,R,.05),light?2.2+R():1.8+R(),light?c[1]:c[muted?3:2],light?c[2]:c[muted?4:3],light?.7:.45,false);}
+  if(!muted){const field=focusField(F.fx,G.hz-46,150,40);
+    for(let i=0;i<150;i++){const x=R()*W,y=G.top+R()*(G.hz-G.top);const f=field(x,y);if(R()>f*.9)continue;const kk=f>.7&&R()<.3?0:1;
+      ribbon(kk===0?ctxs.viva:ctxs.seca,strokeNoise(x,y,(R()-.5)*.12,30+R()*40,6,R,.06),4+R()*3,c[kk],c[kk+1],.55+.35*f,false);}}
+ },
+
+
+ blanco(ctxs,R,pal,G,F,k){
+  // una niebla: veladuras claras que se suman en una lente, y el grano fino del espectro plano; fuera, nada
+  const c=pal.c;const fy=G.hz-52;const field=focusField(F.fx,fy,175,66);
+  wash(ctxs.seca,R,c,G,field,320,0,.11,.30);
+  wash(ctxs.viva,R,c,G,focusField(F.fx,fy,110,42),90,0,.10,.45);
+  for(let i=0;i<5000;i++){const x=R()*W,y=G.top+R()*(G.hz-G.top-4);const f=field(x,y);if(R()>f*f*.98)continue;
+    const kk=f>.8&&R()<.5?0:f>.5?1:2;const ctx=kk===0?ctxs.viva:ctxs.seca;ctx.fillStyle=rgba(c[kk],.18+.25*f);ctx.fillRect(x,y,1.3+R(),1.1);}
+ },
+ trueno(ctxs,R,pal,G,F,k){
+  // añil casi negro; una sola grieta, oblicua, que no se mueve; alrededor, el aire se ilumina apenas
+  const c=pal.c;const side=F.side;
+  let x=F.fx-side*40,y=G.top+6;const pts=[{x,y}];for(let i=0;i<6;i++){x+=side*12+(R()-.5)*34;y+=(G.hz-14-G.top)/6+(R()-.5)*8;pts.push({x,y});}
+  const mid=pts[3];
+  wash(ctxs.seca,R,c,G,focusField(mid.x,mid.y,120,150),220,.3,.10,.0);
+  wash(ctxs.seca,R,c,G,focusField(mid.x,mid.y,60,90),60,.3,.12,.25);
+  // nube: veladuras muy oscuras, largas, lejos de la grieta
+  for(let i=0;i<90;i++){const x=R()*W,y=G.top+R()*(G.hz-G.top-6);const d=Math.abs(x-mid.x)/(W*.5);if(R()>.2+d*.8)continue;
+    ribbonFlat(ctxs.seca,strokeNoise(x,y,(R()-.5)*.25,100+R()*120,6,R,.1),30+R()*36,R()<.6?c[4]:c[3],.16);}
+  // corrección del 06-12-2026: sin polilínea clara de arriba al Horizonte (se leía "rayo" y suspendía la prueba de cinco segundos).
+  // El trueno es la masa de añil con un borde de nube que se aclara hacia el foco; si hay grieta, de 1 pt y dentro de la masa.
+  wash(ctxs.viva,R,c,G,focusField(mid.x,mid.y,60,30),70,.25,.14,.35);
+  const v=ctxs.viva;v.lineJoin="round";v.lineCap="round";
+  v.lineWidth=1;v.strokeStyle=rgba(c[1],.45);v.beginPath();v.moveTo(pts[2].x,pts[2].y);v.lineTo(pts[3].x,pts[3].y);v.lineTo(pts[4].x,pts[4].y);v.stroke();
+ },
+
+ arroyo(ctxs,R,pal,G,F,k){
+  // una corriente: una cinta ancha y tranquila con una vena de luz dentro, que llega del borde y se deshace; poza oscura debajo
+  const c=pal.c;const mirror=F.side<0;const yc=G.hz-58;const dirx=mirror?-1:1;const x0=mirror?W+10:-10;const xEnd=F.fx+dirx*140;
+  const f=noise2(R);const n=48;const ph=R()*9;
+  const g2=noise2(R);const Fd=(x,y)=>f(x,y)+.5*g2(x*2,y*2);
+  for(let i=0;i<70;i++){const x=R()*W,y=G.top+30+R()*(G.hz-G.top-36);const d=Math.abs(y-yc)/100;if(R()>d*.9+.1)continue;
+    ribbonFlat(ctxs.seca,strokeFlow(x,y,90+R()*90,10,Fd,130,dirx>0?.03:Math.PI-.03),12+R()*14,R()<.5?c[3]:c[2],.14);}
+  ribbonFlat(ctxs.seca,[{x:x0,y:yc+20},{x:(x0+xEnd)/2,y:yc+22},{x:xEnd,y:yc+18}],46,c[4],.5);
+  const centre=t=>yc+(f(t*3+ph,ph)-.5)*18+(f(t*9+ph,3+ph)-.5)*4;
+  const band=(off,wBase,kk,ctx,alphaK)=>{const xe=xEnd+dirx*off*4;const pts=[];for(let i=0;i<=n;i++){const t=i/n;pts.push({x:x0+(xe-x0)*t,y:centre(t)+off});}
+    const L=[],Rr=[];for(let i=0;i<=n;i++){const t=i/n;const wv=wBase*(.8+.35*f(t*6+ph,7+off))*(t<.72?1:(1-sstep(.72,1,t))*.95+.05);const p=pts[i],q=pts[Math.min(i+1,n)],o=pts[Math.max(i-1,0)];let dx=q.x-o.x,dy=q.y-o.y;const l=Math.hypot(dx,dy)||1;dx/=l;dy/=l;L.push({x:p.x-dy*wv/2,y:p.y+dx*wv/2});Rr.push({x:p.x+dy*wv/2,y:p.y-dx*wv/2});}
+    const g=pigmentGradient(ctx,0,yc-22,0,yc+22,[[0,rgba(c[kk],alphaK)],[.5,rgba(c[kk],alphaK)],[.5,rgba(c[kk+1],alphaK*.9)],[1,rgba(c[kk+1],alphaK*.8)]]);
+    poly(ctx,[...L,...Rr.reverse()],g);};
+  band(0,24,2,ctxs.seca,.8);band(-3,12,1,ctxs.seca,.85);band(-5,5,0,ctxs.viva,.9);
+  for(let i=0;i<40;i++){const t0=R()*.9;const len=(60+R()*100)/Math.abs(xEnd-x0);const off=(R()-.5)*20;const pts=[];for(let s=0;s<=6;s++){const t=Math.min(1,t0+len*s/6);pts.push({x:x0+(xEnd-x0)*t,y:centre(t)+off});}
+    ribbon(ctxs.seca,pts,3+R()*4,c[1],c[2],.35,false);}
+  for(let i=0;i<14;i++){const u=R();const x=xEnd+dirx*u*u*120,y=centre(1)+(R()-.5)*18;ribbonFlat(u<.5?ctxs.viva:ctxs.seca,strokeNoise(x,y,(R()-.5)*.14,18+R()*28,4,R,.05),1.8+R()*2,u<.5?c[0]:c[1],.7-.55*u);}
+ },
+ ventilador(ctxs,R,pal,G,F,k){
+  // arcos concéntricos alrededor de un centro fuera de la pantalla: un barrido lento; luz solo en cuatro arcos
+  const c=pal.c;const cx=W*1.4,cy=G.hz+140;const aF=Math.atan2(G.hz-70-cy,F.fx-cx);const span=.62;
+  for(let i=0;i<9;i++){const r=230+i*34+R()*6;const a0=aF-span/2+(R()-.5)*.06;const pts=[];for(let s=0;s<=20;s++){const t=a0+span*s/20;pts.push({x:cx+Math.cos(t)*r,y:cy+Math.sin(t)*r});}
+    ribbonFlat(ctxs.seca,pts,30+R()*20,i%2?c[3]:c[4],.35);}
+  for(let i=0;i<13;i++){const r=224+i*18+R()*5;const a0=aF-span/2+(R()-.5)*.05;const light=i>=4&&i<=7;const pts=[];for(let s=0;s<=24;s++){const t=a0+span*s/24;pts.push({x:cx+Math.cos(t)*r,y:cy+Math.sin(t)*r});}
+    ribbon(light?ctxs.viva:ctxs.seca,pts,light?7+R()*4:4+R()*3,light?c[0]:c[2],light?c[1]:c[3],light?.9:.45,false);}
+  for(let i=0;i<400;i++){const r=220+R()*250,a=aF-span/2+R()*span;const x=cx+Math.cos(a)*r,y=cy+Math.sin(a)*r;if(y<G.top||y>G.hz-2)continue;ctxs.seca.fillStyle=rgba(R()<.5?c[1]:c[3],.3);ctxs.seca.fillRect(x,y,1.2,1.2);}
+ },
+ cabina(ctxs,R,pal,G,F,k){
+  const c=pal.c;const ys=[G.hz-78,G.hz-50,G.hz-24];
+  for(let s=0;s<3;s++){const h=9+s*3;const a={x:-10,y:ys[s]},b={x:W+10,y:ys[s]+(R()-.5)*4};
+    const g=pigmentGradient(ctxs.seca,F.fx-170,0,F.fx+170,0,[[0,rgba(c[3],.9)],[.3,rgba(c[2],.9)],[.5,rgba(c[1],.9)],[.7,rgba(c[2],.9)],[1,rgba(c[3],.9)]]);
+    poly(ctxs.seca,[...ragged(R,a,b,30,3),...ragged(R,{x:a.x,y:a.y+h},{x:b.x,y:b.y+h},30,3).reverse()],g);
+    const lg=pigmentGradient(ctxs.viva,F.fx-110,0,F.fx+110,0,[[0,rgba(c[0],0)],[.5,rgba(c[0],.85)],[1,rgba(c[0],0)]]);
+    poly(ctxs.viva,[{x:a.x,y:a.y+2},{x:b.x,y:b.y+2},{x:b.x,y:b.y+h*.5},{x:a.x,y:a.y+h*.5}],lg);
+    for(let i=0;i<300;i++){ctxs.seca.fillStyle=rgba(R()<.5?c[1]:c[3],.35);ctxs.seca.fillRect(R()*W,ys[s]+R()*h,1.5,1);}}
+  for(let i=0;i<6;i++){const y=G.top+20+R()*(G.hz-G.top-110);ribbon(ctxs.seca,strokeNoise(R()*W-80,y,0,120+R()*160,8,R,.03),8+R()*8,c[3],c[4],.5,false);}
+ },
+};
+const DIR2={lluvia:80*Math.PI/180,hoguera:-Math.PI/2,ventilador:-.3};
+function paintAfter(cv,layers,seed,o={}){
+  const dusk=o.dusk||0;
+  const seca=cv.seca.getContext("2d"),viva=cv.viva.getContext("2d"),atmA=cv.atmA.getContext("2d"),atmB=cv.atmB.getContext("2d");
+  const R=rng(seed);
+  const active=layers.filter(l=>l.level>0),total=active.reduce((a,l)=>a+l.level,0)||1;
+  const dom=active.slice().sort((a,b)=>b.level-a.level)[0];
+  const fieldDom=active.filter(l=>CAMPOS.has(l.key)).sort((a,b)=>b.level-a.level)[0]||dom;
+  // composición: foco a un tercio o a dos tercios (lo decide la semilla), vacío al otro lado
+  const side=R()<.5?1:-1;const fx=W*(side>0?.36:.64);const F={fx,fy:HZ-50,side};
+  const G={...G2};
+  const dir=DIR2[dom.key]!==undefined?DIR2[dom.key]:0;
+  const pal=PAL2[fieldDom.key];const focus=focusField(fx,HZ-40,230,150);
+  // atmósfera de la capa de fondo dominante, dos fases para la deriva; la dirección es la de la capa dominante
+  const seedA=R(),seedB=R();
+  atmosphere(atmA,rng(Math.floor(seedA*4e9)),pal,G,dir*.35,focus,0,1);
+  atmosphere(atmB,rng(Math.floor(seedB*4e9)),pal,G,dir*.35,focus,.37,1);
+  // masas y detalle: campos primero, camas después; la dominante manda en la fuerza
+  const order=active.slice().sort((a,b)=>(CAMPOS.has(a.key)?0:1)-(CAMPOS.has(b.key)?0:1)||a.level-b.level);
+  seca.save();seca.beginPath();seca.rect(0,G.top,W,G.bottom-G.top);seca.clip();viva.save();viva.beginPath();viva.rect(0,G.top,W,G.hz-3-G.top);viva.clip();
+  const keys=new Set(active.map(l=>l.key));
+  for(const l of order){
+    const k=clamp(l.level/Math.max(...active.map(a=>a.level)),.3,1);
+    const muted=(["viento","marron","cabina","hoguera"].includes(l.key)&&(keys.has("oceano")||keys.has("lluvia"))&&l.key!==dom.key&&l.key!=="marron")||(["oceano","lluvia","trueno","arroyo"].includes(l.key)&&keys.has("hoguera"))||(l.key==="lluvia"&&l.key!==dom.key);
+    // tintas al atardecer: la luz se apaga hacia la base; la sombra no cambia
+    const p={c:PAL2[l.key].c.map((h,i)=>i<2?mix(h,PAL2[l.key].c[3],dusk*.55):h)};
+    MOTIF2[l.key]({seca,viva},R,p,G,F,k,{muted});
+  }
+  [seca,viva].forEach(c=>c.restore());
+  // la luz de la masa respeta el tope Y 0,28 tras velo: alfa de la capa viva calculada, no ajustada a ojo
+  cv.viva.dataset.k=lightAlpha(PAL2[dom.key],dusk).toFixed(3);
+  // la ventana nace y muere en disolución, no en un corte
+  for(const c of [seca,viva,atmA,atmB])dissolve(c,G.top,G.bottom,70,34);
+  return {fx,side};
+}
+
+// =====================================================================
+// 3. Escenas: las cuatro mezclas de la casa (HouseMix.swift) y cuatro texturas sueltas
+// =====================================================================
+const DAY=2026*1000+340;
+const SCENES=[
+ {id:"rosaLluvia",name:"Rosa y lluvia",layers:[{key:"lluvia",level:55},{key:"rosa",level:20}],ident:"pinkAndRain",
+  intent:"Una cortina de lluvia iluminada por un lado sobre un calor rosa bajo; el resto, sombra y vacío."},
+ {id:"marViento",name:"Mar y viento",layers:[{key:"oceano",level:50},{key:"viento",level:20}],ident:"seaAndWind",
+  intent:"Una sola cresta de espuma que viene del borde, rompe y se deshace en toques; el viento, hebras largas y oscuras por encima."},
+ {id:"marronHoguera",name:"Marrón y hoguera",layers:[{key:"marron",level:40},{key:"hoguera",level:30}],ident:"brownAndFire",
+  intent:"Estratos de tierra y una sola brasa baja con pocas lenguas anchas; negro encima, sin siluetas."},
+ {id:"pared",name:"Pared",layers:[{key:"marron",level:40},{key:"lluvia",level:30},{key:"viento",level:30}],ident:"wall",
+  intent:"Un muro de estratos con un tramo iluminado; lluvia y viento pasan por delante como un velo frío apagado."},
+ {id:"blanco",name:"Blanco",layers:[{key:"blanco",level:60}],ident:"white",intent:"Una niebla clara en un lugar y nada alrededor: el grano fino del espectro plano."},
+ {id:"trueno",name:"Trueno",layers:[{key:"trueno",level:60}],ident:"thunder",intent:"Añil casi negro, una grieta que no se mueve y el borde de nube que ilumina."},
+ {id:"arroyo",name:"Arroyo",layers:[{key:"arroyo",level:60}],ident:"brook",intent:"Tres cintas trenzadas de luz verde que llegan desde el borde y se deshacen; poza oscura debajo."},
+ {id:"ventilador",name:"Ventilador",layers:[{key:"ventilador",level:60}],ident:"fan",intent:"Arcos de aluminio alrededor de un centro fuera de la pantalla; luz solo en seis de ellos."},
+];
+for(const s of SCENES)s.seed=hash(s.ident)^DAY;
+
+const DPR=Math.max(1,Math.min(3,window.devicePixelRatio||1));
+const SUBS={lluvia:"sobre el tejado",rosa:"suave y equilibrado",oceano:"oleaje lento",viento:"entre árboles",marron:"retumbo grave",hoguera:"brasas, sin chasquidos",blanco:"siseo parejo",trueno:"lejano, sin rayos cerca",arroyo:"agua entre piedras",ventilador:"lejano, constante",cabina:"zumbido grave"};
+function uiHTML(s,hora){
+  const h=Math.floor(hora),m=Math.round((hora-h)*60);const t=`${h}:${String(m).padStart(2,"0")}`;
+  const end=`${(h+1)%24}:${String((m+31)%60).padStart(2,"0")}`;
+  const rows=s.layers.map((l,i)=>`<div class="fila" style="top:${HZ+28+i*80}px"><div class="n">${PAL2[l.key].n} <span>· ${SUBS[l.key]}</span></div><div class="v">${l.level}</div><div class="lv"><i style="width:${l.level}%"></i></div></div>`).join("");
+  const nRows=s.layers.length;const y0=HZ+28+nRows*80;
+  return `<div class="sbar"><span>${t}</span><span class="r"><i></i></span></div><div class="nombre">${s.name}</div><div class="estado">Sonando · se funde a las ${end}</div><div class="hz"></div>${rows}
+  <div class="opc" style="top:${y0+8}px;height:72px"><div class="t">Todas las capas</div></div><div class="opc" style="top:${y0+80}px;height:72px"><div class="t">Marea</div><div class="val">apagada</div></div><div class="opc" style="top:${y0+152}px;height:60px"><div class="t">Temporizador</div><div class="val">Hasta dormirme · 45 min</div></div><div class="bar"><span>Mezclas</span><div class="disc"></div><span>Noche</span></div>`;
+}
+function makeCanvas(){const c=document.createElement("canvas");c.width=W*DPR;c.height=H*DPR;c.getContext("2d").scale(DPR,DPR);return c;}
+function veilCSS(fn,opts){const stops=[];for(let y=0;y<=H;y+=2){stops.push(`rgba(0,0,0,${fn(y,opts).toFixed(3)}) ${y}px`);}return `linear-gradient(to bottom,${stops.join(",")})`;}
+
+// --- medidas de la composición (sobre el resultado compuesto y velado): pico Y, mediana, % de sombra ---
+function measure(fig){
+  const off=document.createElement("canvas");off.width=W;off.height=H;const c=off.getContext("2d");c.fillStyle="#000";c.fillRect(0,0,W,H);
+  for(const cv of fig.querySelectorAll(".lienzo canvas")){c.globalAlpha=parseFloat(cv.style.opacity||1);c.drawImage(cv,0,0,W,H);}
+  c.globalAlpha=1;const fn=fig.dataset.mode==="before"?veilBefore:veilAfter;const dusk=parseFloat(fig.dataset.dusk||0);
+  for(let y=0;y<H;y++){c.fillStyle=`rgba(0,0,0,${fn(y,{dusk})})`;c.fillRect(0,y,W,1);}
+  const top=Math.min(WIN1.top,G2.top),bot=Math.max(WIN1.bottom,G2.bottom);const d=c.getImageData(0,top,W,bot-top).data;
+  const ys=[];let peak=0;for(let i=0;i<d.length;i+=16){const Y=0.2126*lin(d[i])+0.7152*lin(d[i+1])+0.0722*lin(d[i+2]);ys.push(Y);if(Y>peak)peak=Y;}
+  ys.sort((a,b)=>a-b);const med=ys[ys.length>>1],dark=ys.filter(v=>v<0.01).length/ys.length,mean=ys.reduce((a,b)=>a+b,0)/ys.length;
+  const p95=ys[Math.floor(ys.length*.95)];
+  return {peak,med,dark,mean,p95,ratio:(p95+0.005)/(med+0.005)};
+}
+
+const grid=document.getElementById("grid");
+const params=new URLSearchParams(location.search);
+let MODE=params.get("mode")||"after";
+let HORA=parseFloat(params.get("hora")||"18");
+const RENDER=params.get("scene");
+if(RENDER||params.get("sheet")){document.body.classList.add("render");}
+document.getElementById("hora").value=HORA;
+const dusk=h=>clamp((h-19)/2,0,1);
+
+function buildFigure(s,mode){
+  const fig=document.createElement("figure");fig.dataset.id=s.id;fig.dataset.mode=mode;fig.dataset.dusk=dusk(HORA);
+  const phone=document.createElement("div");phone.className="phone";
+  const lienzo=document.createElement("div");lienzo.className="lienzo";
+  const cv={};
+  if(mode==="after"){for(const k of ["atmA","atmB","seca","viva"]){cv[k]=makeCanvas();cv[k].className=k;lienzo.appendChild(cv[k]);}}
+  else{for(const k of ["seca","viva"]){cv[k]=makeCanvas();cv[k].className=k;lienzo.appendChild(cv[k]);}}
+  const velo=document.createElement("div");velo.className="velo";
+  const ui=document.createElement("div");ui.className="ui";ui.innerHTML=uiHTML(s,HORA);
+  phone.append(lienzo,velo,ui);
+  const cap=document.createElement("figcaption");
+  fig.append(phone,cap);
+  const dk=dusk(HORA);
+  if(HORA>=21){ /* nada: de noche no existe */ }
+  else if(mode==="after"){const r=paintAfter(cv,s.layers,s.seed,{dusk:dk});fig.dataset.fx=r.fx;}
+  else paintBefore(cv,s.layers,s.seed);
+  velo.style.background=veilCSS(mode==="before"?veilBefore:veilAfter,{dusk:dk});
+  if(mode==="after"){cv.viva.style.opacity=cv.viva.dataset.k;cv.atmB.style.opacity=0;}
+  else cv.viva.style.opacity=.65;
+  const m=measure(fig);
+  cap.innerHTML=`<b>${s.name}</b> · ${mode==="after"?"Pigmento 2":"motor 1.0"}${HORA>=21?" · 21:00, la pintura no existe":""}<br>${mode==="after"?s.intent:""}<span class="m">pico Y ${m.peak.toFixed(3)} · mediana ${m.med.toFixed(3)} · sombra (Y&lt;0,01) ${(m.dark*100).toFixed(0)} % · p95/mediana ${m.ratio.toFixed(1)}:1</span>`;
+  return fig;
+}
+function buildAll(){
+  grid.innerHTML="";
+  if(params.get("sheet")==="bands"){buildBands();return;}
+  const list=RENDER?SCENES.filter(s=>s.id===RENDER):SCENES;
+  for(const s of list){const f=buildFigure(s,MODE);if(RENDER)f.classList.add("target");grid.appendChild(f);}
+  applyUI();
+}
+// --- bandas de Mezclas (64 pt): la misma composición vista por una rendija, la masa dentro de la banda ---
+function buildBands(){
+  const fig=document.createElement("figure");fig.classList.add("target");
+  const sheet=document.createElement("div");sheet.className="mezclas";
+  sheet.innerHTML=`<h3>Mezclas</h3><div class="sec" style="top:128px">DE LA CASA</div>`;
+  SCENES.slice(0,4).forEach((s,i)=>{
+    const row=document.createElement("div");row.className="f";row.style.top=(156+i*80)+"px";
+    const c=document.createElement("canvas");c.width=64*DPR;c.height=72*DPR;const x=c.getContext("2d");
+    // se pinta la ventana entera fuera de pantalla y se recorta la rendija alrededor del foco
+    const cv={};for(const k of ["atmA","atmB","seca","viva"])cv[k]=makeCanvas();
+    const r=paintAfter(cv,s.layers,s.seed,{});
+    const sx=clamp(r.fx-32,0,W-64),sy=HZ-84;
+    x.fillStyle="#1C1C1E";x.fillRect(0,0,64*DPR,72*DPR);
+    for(const k of ["atmA","seca","viva"]){x.globalAlpha=k==="viva"?parseFloat(cv.viva.dataset.k):1;x.drawImage(cv[k],sx*DPR,sy*DPR,64*DPR,72*DPR,0,0,64*DPR,72*DPR);}
+    x.globalAlpha=1;x.fillStyle="rgba(0,0,0,.30)";x.fillRect(0,0,64*DPR,72*DPR);
+    const g=x.createLinearGradient(0,0,64*DPR,0);g.addColorStop(0,"rgba(28,28,30,0)");g.addColorStop(.7,"rgba(28,28,30,0)");g.addColorStop(1,"rgba(28,28,30,1)");x.fillStyle=g;x.fillRect(0,0,64*DPR,72*DPR);
+    row.append(c);row.insertAdjacentHTML("beforeend",`<div class="n">${s.name}</div><div class="s">${s.layers.map(l=>PAL2[l.key].n.toLowerCase()+" "+l.level).join(" · ")}</div><div class="h"></div>`);
+    sheet.appendChild(row);
+  });
+  sheet.insertAdjacentHTML("beforeend",`<div class="sec" style="top:${156+4*80+28}px">TUYAS</div><div class="f" style="top:${156+4*80+56}px"><div class="n">Hotel</div><div class="s">lluvia 45 · marrón 30</div><div class="h"></div></div>`);
+  fig.appendChild(sheet);grid.appendChild(fig);
+}
+function applyUI(){const on=document.getElementById("ui").checked;document.querySelectorAll(".ui,.velo").forEach(e=>e.style.display=on?"":"none");}
+
+// controles
+document.querySelectorAll("#modo button").forEach(b=>{b.classList.toggle("on",b.dataset.m===MODE);b.onclick=()=>{MODE=b.dataset.m;document.querySelectorAll("#modo button").forEach(x=>x.classList.toggle("on",x===b));buildAll();};});
+document.getElementById("ui").onchange=applyUI;
+document.getElementById("hora").oninput=e=>{HORA=parseFloat(e.target.value);const h=Math.floor(HORA),m=Math.round((HORA-h)*60);document.getElementById("horav").textContent=`${h}:${String(m).padStart(2,"0")}`;buildAll();};
+if(params.get("ui")==="0")document.getElementById("ui").checked=false;
+buildAll();
+
+// =====================================================================
+// 4. Movimiento (especificación en direccion-imagen.md §6)
+//   - respiración: la luz de la masa (capa viva) sigue el RMS con τ 1,5 s, entre 0,55 k y 1,0 k
+//   - deriva: fundido cruzado entre dos atmósferas de la misma semilla, periodo 90 s, coseno; nada cambia de sitio
+//   - marea: ±6 pt a lo largo de la dirección del motivo, la curva del agua (6 por minuto)
+//   - límites: ningún parámetro cambia más del 15 % de su rango por segundo; con Reducir movimiento, todo quieto
+// =====================================================================
+const mov=document.getElementById("mov"),lvl=document.getElementById("lvl"),tideBox=document.getElementById("tide");
+if(matchMedia("(prefers-reduced-motion: reduce)").matches)mov.checked=false;
+let smooth=.55;const t0=performance.now();
+function breath(t){const ph=(t%10)/10;return ph<.4?(1-Math.cos(Math.PI*ph/.4))/2:(1+Math.cos(Math.PI*(ph-.4)/.6))/2;}
+setInterval(()=>{
+  if(RENDER)return;
+  const t=(performance.now()-t0)/1000;const target=lvl.value/100;
+  const rms=mov.checked?clamp(target+.12*Math.sin(t/2.3)+.05*Math.sin(t/.7),0,1):target;
+  smooth+=(rms-smooth)*(1-Math.exp(-0.05/1.5));
+  const drift=0; // la deriva de 90 s se retiró (documento 13 §2.6): ninguna animación infinita de periodo fijo
+  document.querySelectorAll("figure").forEach(fig=>{
+    const after=fig.dataset.mode==="after";const viva=fig.querySelector(".viva"),atmB=fig.querySelector(".atmB"),lienzo=fig.querySelector(".lienzo");
+    if(!viva)return;
+    if(after){const k=parseFloat(viva.dataset.k||1);viva.style.opacity=(k*(.55+.45*smooth)).toFixed(3);if(atmB)atmB.style.opacity=drift.toFixed(3);}
+    else viva.style.opacity=(.45+.4*smooth).toFixed(3);
+    if(tideBox.checked&&mov.checked){const b=breath(t),sc=SCENES.find(s=>s.id===fig.dataset.id);const dom=sc.layers.slice().sort((a,b)=>b.level-a.level)[0].key;const d=DIR2[dom]||0;const kk=(b-.5)*12;
+      lienzo.style.transform=`translate(${(Math.cos(d)*kk).toFixed(2)}px,${(Math.sin(d)*kk).toFixed(2)}px)`;}
+    else lienzo.style.transform="";
+  });
+},50);
+
+// paleta y contrastes en consola, para el informe
+window.PAL2=PAL2;window.lum=lum;window.contrast=contrast;
+</script>
+</body>
+</html>

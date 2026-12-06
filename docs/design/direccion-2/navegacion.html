@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>SleepNoise · navegación revisada (maquetas)</title>
+<style>
+:root{--negro:#000;--hoja:#1C1C1E;--texto:#E8E6E1;--texto2:#8E8E93;--grafito:#2C2C2E;--trazo:#3A3A3C;--noche:#8C8C8C;--indice:#F0C020}
+body{margin:0;background:#111;color:#ddd;font:15px/1.45 -apple-system,"SF Pro Text",Helvetica,Arial,sans-serif;padding:32px}
+h1{font-weight:600;font-size:22px;margin:0 0 6px}h2{font-weight:600;font-size:17px;margin:36px 0 12px;color:#fff}
+p.note{color:#9a9a9a;max-width:900px;margin:0 0 14px}
+.row{display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start}
+.phone{width:300px;height:651px;background:var(--negro);border-radius:28px;position:relative;overflow:hidden;box-shadow:0 0 0 1px #333;font-size:12px;color:var(--texto)}
+.cap{width:300px;color:#9a9a9a;font-size:12.5px;margin-top:8px}
+.sheet{position:absolute;left:0;right:0;top:34px;bottom:0;background:var(--hoja);border-radius:16px 16px 0 0}
+.grab{width:36px;height:4px;border-radius:2px;background:#555;margin:6px auto 0}
+.title{font-size:20px;font-weight:600;padding:26px 14px 8px}
+.hr{height:1px;background:var(--trazo);margin:0 14px}
+.r{display:flex;justify-content:space-between;align-items:center;min-height:40px;padding:0 14px;font-size:13px}
+.r .v{color:var(--texto2);font-size:12px}
+.sec{color:var(--texto2);font-size:9px;letter-spacing:.08em;text-transform:uppercase;padding:14px 14px 4px}
+.sub{color:var(--texto2);font-size:11px}
+.name{font-size:26px;font-weight:600;padding:60px 14px 0}
+.state{color:var(--texto2);padding:4px 14px}
+.bar{position:absolute;left:0;right:0;bottom:0;height:52px;border-top:1px solid var(--trazo);display:flex;justify-content:space-between;align-items:center;padding:0 14px;font-size:13px;background:inherit}
+.disc{width:40px;height:40px;border-radius:50%;background:#1a1a1a;position:absolute;left:130px;top:6px}
+.disc:after{content:"";position:absolute;left:15px;top:12px;border-left:12px solid #ddd;border-top:8px solid transparent;border-bottom:8px solid transparent}
+.lvl{height:2px;background:var(--trazo);margin:0 14px;position:relative}.lvl i{position:absolute;left:0;top:0;bottom:0;background:var(--texto)}
+.night{color:var(--noche)}
+.word{position:absolute;left:0;right:0;text-align:center;font-size:15px;color:var(--noche)}
+.hl{outline:1.5px dashed #F0C020;outline-offset:2px}
+.legend{font-size:12px;color:#aaa;margin:6px 0 0}
+.map{display:grid;grid-template-columns:repeat(auto-fill,minmax(440px,1fr));gap:28px}
+svg text{font:12px -apple-system,Helvetica,sans-serif;fill:#ddd}
+.b{fill:#1C1C1E;stroke:#555}.k{fill:#000;stroke:#777}.c{fill:#0d0d0d;stroke:#444;stroke-dasharray:4 3}
+.e{stroke:#888;fill:none;marker-end:url(#a)}.bad{stroke:#d9a400}
+</style></head><body>
+<h1>SleepNoise · navegación: estado actual y propuesta</h1>
+<p class="note">Lente de navegación (auditoría del 06-12-2026). Colores y tipografía aproximados a Grafito; sin iconos ni chevrones en nada propuesto. Lo señalado con línea discontinua amarilla es lo que cambia respecto al código de la rama <code>claude/auditoria-direccion-2</code>.</p>
+
+<h2>1. Mapa actual (leído del código)</h2>
+<div class="map">
+<svg viewBox="0 0 520 400" width="520" height="400">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#888"/></marker></defs>
+<rect class="k" x="190" y="150" width="140" height="70" rx="6"/><text x="260" y="178" text-anchor="middle">Página (día / nocturna)</text><text x="260" y="196" text-anchor="middle" fill="#999">nombre · estado · filas</text>
+<rect class="b" x="20" y="20" width="120" height="44" rx="6"/><text x="80" y="46" text-anchor="middle">Capas (hoja)</text>
+<rect class="b" x="200" y="20" width="120" height="44" rx="6"/><text x="260" y="46" text-anchor="middle">Temporizador</text>
+<rect class="b" x="380" y="20" width="120" height="44" rx="6"/><text x="440" y="46" text-anchor="middle">Marea</text>
+<rect class="b" x="20" y="300" width="120" height="44" rx="6"/><text x="80" y="326" text-anchor="middle">Mezclas (hoja)</text>
+<rect class="b" x="200" y="300" width="120" height="44" rx="6"/><text x="260" y="326" text-anchor="middle">Ajustes (hoja)</text>
+<rect class="b" x="380" y="300" width="120" height="44" rx="6"/><text x="440" y="326" text-anchor="middle">Lo que no hay</text>
+<rect class="k" x="380" y="150" width="120" height="44" rx="6"/><text x="440" y="170" text-anchor="middle">Noche (capa)</text><text x="440" y="186" text-anchor="middle" fill="#999">→ Madrugada</text>
+<rect class="c" x="20" y="150" width="120" height="44" rx="6"/><text x="80" y="176" text-anchor="middle">Pro (hoja)</text>
+<path class="e" d="M230,150 L110,64"/><path class="e" d="M260,150 L260,64"/><path class="e" d="M300,150 L400,64"/>
+<path class="e" d="M230,220 L110,300"/><path class="e" d="M330,185 L380,175"/>
+<path class="e bad" d="M140,322 L200,322"/><path class="e" d="M320,322 L380,322"/>
+<path class="e bad" d="M80,64 L80,150"/><path class="e" d="M80,194 L80,300"/>
+<text x="150" y="275" fill="#d9a400">Ajustes solo desde Mezclas</text>
+<text x="100" y="250" fill="#d9a400">Capas ⇄ Mezclas (salto entre hojas)</text>
+<text x="330" y="235" fill="#d9a400">vuelta: pulsación 0,6 a 2 s</text>
+<text x="330" y="252" fill="#d9a400">pág. nocturna: toque en el nombre</text>
+<text x="20" y="385" fill="#999">Hojas sin botón de cierre; Madrugada solo cuando el temporizador terminó dentro de Noche.</text>
+</svg>
+<svg viewBox="0 0 520 400" width="520" height="400">
+<rect class="k" x="190" y="150" width="140" height="70" rx="6"/><text x="260" y="178" text-anchor="middle">Página (día / nocturna)</text><text x="260" y="196" text-anchor="middle" fill="#999">+ fila Ajustes · + Volver al día</text>
+<rect class="b" x="20" y="20" width="120" height="44" rx="6"/><text x="80" y="46" text-anchor="middle">Capas · 2 de 6</text>
+<rect class="b" x="200" y="20" width="120" height="44" rx="6"/><text x="260" y="46" text-anchor="middle">Temporizador</text>
+<rect class="b" x="380" y="20" width="120" height="44" rx="6"/><text x="440" y="46" text-anchor="middle">Marea</text>
+<rect class="b" x="20" y="300" width="120" height="44" rx="6"/><text x="80" y="326" text-anchor="middle">Mezclas</text>
+<rect class="b" x="200" y="300" width="120" height="44" rx="6"/><text x="260" y="326" text-anchor="middle">Ajustes</text>
+<rect class="b" x="380" y="300" width="120" height="44" rx="6"/><text x="440" y="326" text-anchor="middle">Lo que no hay</text>
+<rect class="k" x="380" y="150" width="120" height="44" rx="6"/><text x="440" y="170" text-anchor="middle">Noche · "Volver"</text><text x="440" y="186" text-anchor="middle" fill="#999">→ Madrugada</text>
+<rect class="c" x="20" y="150" width="120" height="44" rx="6"/><text x="80" y="176" text-anchor="middle">Pro (hoja)</text>
+<path class="e" d="M230,150 L110,64"/><path class="e" d="M260,150 L260,64"/><path class="e" d="M300,150 L400,64"/>
+<path class="e" d="M230,220 L110,300"/><path class="e" d="M290,220 L270,300"/><path class="e" d="M330,185 L380,175"/>
+<path class="e" d="M320,322 L380,322"/><path class="e" d="M80,64 L80,150"/>
+<text x="20" y="385" fill="#999">Radio 1 desde la página para todo; ninguna hoja abre otra hoja (Pro aparte). Toda salida es una palabra visible.</text>
+<text x="150" y="110" fill="#6c6">propuesta</text>
+</svg>
+</div>
+
+<h2>2. Página de día: la regla del valor</h2>
+<p class="note">Lo que tiene regla de nivel se arrastra; lo que tiene valor a la derecha se abre. Las tres filas bajo el Horizonte se comportan igual (toque = hoja) y siempre llevan valor; el toggle de Marea pasa a su hoja. "Ajustes" es la última fila de la página, en tinta secundaria, y deja Mezclas.</p>
+<div class="row">
+<div><div class="phone">
+<div class="name">Esta noche</div><div class="state">Sonando · se funde a las 23:45</div>
+<div style="height:150px"></div><div class="hr" style="background:var(--indice)"></div>
+<div class="r" style="margin-top:14px"><span><b>Lluvia</b> <span class="sub">· sobre el tejado</span></span><span class="v">55</span></div><div class="lvl"><i style="width:55%"></i></div>
+<div class="r" style="margin-top:14px"><span><b>Rosa</b> <span class="sub">· suave y equilibrado</span></span><span class="v">20</span></div><div class="lvl"><i style="width:20%"></i></div>
+<div style="height:34px"></div><div class="hr"></div>
+<div class="r hl"><span>Todas las capas</span><span class="v">2 de 11 · 6 a la vez</span></div><div class="hr"></div>
+<div class="r hl"><span>Marea</span><span class="v">Apagada · pro</span></div><div class="hr"></div>
+<div class="r"><span>Temporizador</span><span class="v">Hasta dormirme · 30 min</span></div><div class="hr"></div>
+<div class="r hl"><span style="color:var(--texto2)">Ajustes</span><span class="v"></span></div>
+<div class="bar"><span>Mezclas</span><div class="disc"></div><span>Noche</span></div>
+</div><div class="cap">Página de día propuesta. Cambios: "Todas las capas" con valor siempre (cifras del código), Marea sin toggle en la página. La fila "Ajustes" dibujada aquí no cabe: con tres filas sonando el contenido termina en 872 de 874 pt (auditoría A-56); el documento 13 §5.1 la lleva a la línea de la cabecera como acción de texto o al valor de Temporizador. Coste S.</div></div>
+
+<div><div class="phone">
+<div class="r hl night" style="padding-top:2px;min-height:30px"><span>Día</span></div>
+<div class="name night">Esta noche</div><div class="state night">Sonando · hasta las 7:00</div>
+<div style="height:112px"></div><div class="hr"></div>
+<div class="r night" style="margin-top:14px"><span><b>Lluvia</b> <span class="sub">· sobre el tejado</span></span><span class="v">55</span></div><div class="lvl"><i style="width:55%;background:var(--noche)"></i></div>
+<div class="r night" style="margin-top:14px"><span><b>Rosa</b> <span class="sub">· suave y equilibrado</span></span><span class="v">20</span></div><div class="lvl"><i style="width:20%;background:var(--noche)"></i></div>
+<div style="height:34px"></div><div class="hr"></div>
+<div class="r night"><span>Todas las capas</span><span class="v">2 de 11</span></div><div class="hr"></div>
+<div class="r night"><span>Marea</span><span class="v">Apagada</span></div><div class="hr"></div>
+<div class="r night"><span>Temporizador</span><span class="v">Manto · hasta las 7:00</span></div><div class="hr"></div>
+<div class="r night"><span style="color:var(--texto2)">Ajustes</span></div>
+<div class="bar night"><span>Mezclas</span><div class="disc"></div><span>Noche</span></div>
+</div><div class="cap">Página nocturna propuesta: la salida es la palabra "Día" en la línea de la cabecera, la que de día ocupa la palabra de la prueba y que de noche está vacía (documento 13 §4.3 y §5.1; etiqueta de VoiceOver con la cadena ax.accion.volver.dia ya existente). El nombre deja de ser botón. Coste S.</div></div>
+</div>
+
+<h2>3. Noche: una salida que se ve</h2>
+<div class="row">
+<div><div class="phone">
+<div class="hr" style="margin-top:210px;background:var(--noche)"></div>
+<div class="word" style="top:270px;font-size:54px;font-weight:300">2:14</div>
+<div class="word" style="top:340px">Se funde a las 2:59</div>
+<div class="word" style="top:372px;font-size:12px">Puedes apagar la pantalla. El sonido sigue.</div>
+<div class="word" style="top:392px;font-size:12px">Toca para pausar. Mantén pulsado para volver.</div>
+<div class="word" style="bottom:70px">+15 min</div>
+<div class="word hl" style="bottom:22px;font-size:13px">Volver a la página</div>
+</div><div class="cap">Noche con intro (primera vez). Bajo "+15 min" hay siempre una segunda fila de 64 pt, "Volver a la página", en texto-noche; se atenúa con todo a los 60 s pero no desaparece. La pulsación larga sigue valiendo. Coste S.</div></div>
+<div><div class="phone">
+<div class="word" style="top:270px;font-size:54px;font-weight:300">2:59</div>
+<div class="word" style="top:340px">Terminó a las 2:59</div>
+<div class="word" style="bottom:70px">Madrugada · 20 min</div>
+<div class="word hl" style="bottom:22px;font-size:13px">Volver a la página</div>
+</div><div class="cap">Noche terminada: hoy la única palabra visible es "Madrugada · 20 min" (NightScreen.swift:192) y no hay vuelta visible. Con la fila fija, ambas salidas se leen.</div></div>
+</div>
+
+<h2>4. Capas y Mezclas: dos hojas que no se confunden</h2>
+<p class="note">No se funden: una compone (Capas), la otra elige (Mezclas). Se distinguen por fondo, título y barra: Capas sobre negro como manda 03 §4.10 (hoy el código la pone sobre hoja, SheetStyle.swift:9), título con cuenta, y su barra sin "Mezclas" (ninguna hoja salta a otra). Mezclas pierde "Ajustes" y gana una palabra de cierre en la cabecera, igual que Temporizador, Marea y Ajustes.</p>
+<div class="row">
+<div><div class="phone"><div class="sheet" style="background:var(--negro)"><div class="grab"></div>
+<div class="title hl" style="display:flex;justify-content:space-between"><span>Capas · 2 de 6</span><span class="v" style="font-weight:400;font-size:13px;color:var(--texto2)">Cerrar</span></div><div class="hr"></div>
+<div class="sec">colores</div>
+<div class="r"><span><b>Blanco</b> <span class="sub">· siseo parejo</span></span><span class="v">desliza →</span></div><div class="lvl"></div>
+<div class="r" style="margin-top:12px"><span><b>Rosa</b> <span class="sub">· suave y equilibrado</span></span><span class="v">20</span></div><div class="lvl"><i style="width:20%"></i></div>
+<div class="r" style="margin-top:12px"><span><b>Marrón</b> <span class="sub">· retumbo grave</span></span></div><div class="lvl"></div>
+<div class="sec" style="margin-top:12px">camas</div>
+<div class="r"><span><b>Lluvia</b> <span class="sub">· sobre el tejado</span></span><span class="v">55</span></div><div class="lvl"><i style="width:55%"></i></div>
+<div class="r" style="margin-top:12px"><span><b>Viento</b> <span class="sub">· entre árboles</span></span></div><div class="lvl"></div>
+<div class="r" style="margin-top:12px"><span><b>Océano</b> <span class="sub">· oleaje lento</span></span><span class="v" style="font-variant:small-caps">pro</span></div><div class="lvl"></div>
+<div class="bar hl" style="background:var(--negro)"><span></span><div class="disc"></div><span>Noche</span></div>
+</div></div><div class="cap">Capas: cuenta en el título, sin "Mezclas" ni Disco en la barra; el fondo negro de esta maqueta y "Cerrar" son decisiones del dueño (D-31, C-30 y AGENTS §5.9 la dejaron sobre hoja; D-29 y 03 §4.10 sin control de cierre). La primera fila en silencio de una instalación nueva dice "desliza →" en el lugar del valor hasta el primer arrastre (texto fijo, no tip; solo de día). Coste M.</div></div>
+<div><div class="phone"><div class="sheet"><div class="grab"></div>
+<div class="title" style="display:flex;justify-content:space-between"><span>Mezclas</span><span class="hl" style="font-weight:400;font-size:13px;color:var(--texto2)">Cerrar</span></div><div class="hr"></div>
+<div class="sec">tuyas</div>
+<div class="r" style="min-height:48px"><span><b>Esta noche</b><br><span class="sub">lluvia 55 · rosa 20</span></span><span class="v hl">Guardar…</span></div><div class="hr"></div>
+<div class="sec">de la casa</div>
+<div class="r" style="min-height:48px"><span><b>Rosa y lluvia</b><br><span class="sub">lluvia 55 · rosa 20</span></span><span class="v" style="font-variant:small-caps">sonando ahora</span></div><div class="hr"></div>
+<div class="r" style="min-height:48px"><span><b>Mar y viento</b><br><span class="sub">océano 50 · viento 20 · océano es Pro</span></span></div><div class="hr"></div>
+<div class="r" style="min-height:48px"><span><b>Marrón y hoguera</b><br><span class="sub">marrón 40 · hoguera 30 · hoguera es Pro</span></span></div><div class="hr"></div>
+<div class="r" style="min-height:48px"><span><b>Pared</b><br><span class="sub">marrón 40 · lluvia 30 · viento 30</span></span></div><div class="hr"></div>
+<div class="bar"><span></span><div class="disc"></div><span>Noche</span></div>
+</div></div><div class="cap">Mezclas: sin la fila "Ajustes"; la mezcla viva lleva "Guardar…" como valor visible (hoy solo en el menú de pulsación larga, MixesSheet.swift:275). "Cerrar" en la cabecera exige revisar 03 §4.10 y reabre D-29 (decisión del dueño); la barra pierde el Disco. Coste S.</div></div>
+</div>
+
+<h2>5. Resumen de costes</h2>
+<table style="border-collapse:collapse;font-size:13px"><tr><th align="left" style="padding:4px 12px">Cambio</th><th align="left">Ficheros</th><th>Coste</th></tr>
+<tr><td style="padding:4px 12px">Fila "Ajustes" al final de la página; quitarla de Mezclas</td><td>PageView.swift, MixesSheet.swift</td><td align="center">S</td></tr>
+<tr><td style="padding:4px 12px">"Volver a la página" fijo en Noche (64 pt bajo el hueco de +15)</td><td>NightScreen.swift</td><td align="center">S</td></tr>
+<tr><td style="padding:4px 12px">Salida visible de la página nocturna bajo el estado; el nombre deja de ser botón de noche</td><td>PageView.swift (PageHeaderWord, name)</td><td align="center">S</td></tr>
+<tr><td style="padding:4px 12px">Valor siempre en "Todas las capas"; Marea sin toggle en la página</td><td>PageView.swift, PageLogic.swift, TideSheet.swift</td><td align="center">S/M</td></tr>
+<tr><td style="padding:4px 12px">Capas sobre negro, título con cuenta, barra sin "Mezclas"</td><td>LayersSheet.swift, SheetStyle.swift, PageBar.swift</td><td align="center">S</td></tr>
+<tr><td style="padding:4px 12px">"Cerrar" en cabecera de hoja (requiere decisión sobre 03 §4.10)</td><td>SheetStyle.swift (SheetHeader)</td><td align="center">S</td></tr>
+<tr><td style="padding:4px 12px">"desliza →" en la primera fila en silencio hasta el primer arrastre</td><td>LayerRow.swift, PageLogic.swift, cadenas EN/ES</td><td align="center">M</td></tr>
+<tr><td style="padding:4px 12px">Entrada a Madrugada desde la página (segunda línea del estado de 02:00 a 06:00 en silencio)</td><td>PageView.swift (StatusLine), MixerModel.swift</td><td align="center">M</td></tr>
+<tr><td style="padding:4px 12px">Intro de Noche: 10 s como dice 07 §2 (hoy 4 s) y una frase más ("Toca para pausar")</td><td>BedtimeScreenPolicy.swift, cadenas</td><td align="center">S</td></tr>
+</table>
+</body></html>
