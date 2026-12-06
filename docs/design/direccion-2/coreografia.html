@@ -117,7 +117,7 @@
 <tr><td>Noche</td><td>Fase 1 · el color se apaga: Índice → texto, pintura → 0</td><td class="k">0 → 600 ms</td><td>easeIn</td><td>Todo a la vez en 2 s, doble exposición</td></tr>
 <tr><td>Noche</td><td>Fase 2 · la página se apaga (barra, filas, cabecera)</td><td class="k">300 → 1300 ms</td><td>easeIn, escalonado 100 ms</td><td>Idem</td></tr>
 <tr><td>Noche</td><td>Fase 3 · la hora emerge; después "Se funde a las", la pista, "+15 min"</td><td class="k">1100 → 2000 ms</td><td>easeOut, escalonado 150 ms</td><td>Idem</td></tr>
-<tr><td>Noche</td><td>Volver: el dedo quieto atenúa el contenido a 0,4 durante la pulsación; a los 600 ms, háptica; al soltar, la secuencia inversa</td><td class="k">0 → 600 · 0 → 1500 ms</td><td>linear · easeOut</td><td>Nada visible durante la pulsación</td></tr>
+<tr><td>Noche</td><td>Volver: el dedo quieto atenúa el contenido a 0,4 durante la pulsación; a los 600 ms se dispara la vuelta (sin háptica: de noche no vibra, la atenuación es la confirmación); después, la secuencia inversa</td><td class="k">0 → 600 · 0 → 1500 ms</td><td>linear · easeOut</td><td>Nada visible durante la pulsación</td></tr>
 <tr><td>Hojas</td><td>Suben hasta el borde de la barra; la barra y el Disco no se mueven</td><td class="k">sistema (≈450 ms)</td><td>sistema</td><td>Cada hoja trae su propia barra: el Disco viaja 830 pt</td></tr>
 <tr><td>Nivel</td><td>Línea 2 → 3 pt y a Índice al posarse el dedo; vuelve al soltar</td><td class="k">150 · 250 ms</td><td>easeInOut</td><td>Igual; correcto</td></tr>
 </table>
@@ -275,7 +275,7 @@ function glyph(root, toPause, t0) {
   A(q(r, '.hint'),  [{opacity:0}, {opacity:1}], t0 + 1400, 600, EASE.out);
   A(q(r, '.more'),  [{opacity:0}, {opacity:1}], t0 + 1400, 600, EASE.out);
   A(q(r, '.back'),  [{opacity:0}, {opacity:1}], t0 + 1400, 600, EASE.out);
-  // Vuelta: dedo quieto 600 ms (4,2 → 4,8 s); el contenido se atenúa a 0,4 mientras dura; háptica a los 600; suelta a 5,0 s
+  // Vuelta: dedo quieto 600 ms (4,2 → 4,8 s); el contenido se atenúa a 0,4 mientras dura; a los 600 se dispara la vuelta, sin háptica; suelta a 5,0 s
   const tHold = 4200, hold = 800;
   finger(r, 210, 560, tHold, hold);
   const nightContent = ['.clock', '.fades', '.hint', '.more', '.back'];

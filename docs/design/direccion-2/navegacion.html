@@ -89,11 +89,11 @@ svg text{font:12px -apple-system,Helvetica,sans-serif;fill:#ddd}
 <div class="r"><span>Temporizador</span><span class="v">Hasta dormirme · 30 min</span></div><div class="hr"></div>
 <div class="r hl"><span style="color:var(--texto2)">Ajustes</span><span class="v"></span></div>
 <div class="bar"><span>Mezclas</span><div class="disc"></div><span>Noche</span></div>
-</div><div class="cap">Página de día propuesta. Cambios: "Todas las capas" con valor siempre (cifras del código), Marea sin toggle en la página, fila "Ajustes" al final. Coste S.</div></div>
+</div><div class="cap">Página de día propuesta. Cambios: "Todas las capas" con valor siempre (cifras del código), Marea sin toggle en la página. La fila "Ajustes" dibujada aquí no cabe: con tres filas sonando el contenido termina en 872 de 874 pt (auditoría A-56); el documento 13 §5.1 la lleva a la línea de la cabecera como acción de texto o al valor de Temporizador. Coste S.</div></div>
 
 <div><div class="phone">
+<div class="r hl night" style="padding-top:2px;min-height:30px"><span>Día</span></div>
 <div class="name night">Esta noche</div><div class="state night">Sonando · hasta las 7:00</div>
-<div class="r hl night" style="padding-top:2px;min-height:30px"><span>Volver a la página de día</span></div>
 <div style="height:112px"></div><div class="hr"></div>
 <div class="r night" style="margin-top:14px"><span><b>Lluvia</b> <span class="sub">· sobre el tejado</span></span><span class="v">55</span></div><div class="lvl"><i style="width:55%;background:var(--noche)"></i></div>
 <div class="r night" style="margin-top:14px"><span><b>Rosa</b> <span class="sub">· suave y equilibrado</span></span><span class="v">20</span></div><div class="lvl"><i style="width:20%;background:var(--noche)"></i></div>
@@ -103,7 +103,7 @@ svg text{font:12px -apple-system,Helvetica,sans-serif;fill:#ddd}
 <div class="r night"><span>Temporizador</span><span class="v">Manto · hasta las 7:00</span></div><div class="hr"></div>
 <div class="r night"><span style="color:var(--texto2)">Ajustes</span></div>
 <div class="bar night"><span>Mezclas</span><div class="disc"></div><span>Noche</span></div>
-</div><div class="cap">Página nocturna propuesta: la salida es una acción de texto bajo el estado ("Volver a la página de día", cadena ax.accion.volver.dia ya existente), en la línea que de día ocupa la palabra de la prueba y que de noche está vacía. El nombre deja de ser botón. Coste S.</div></div>
+</div><div class="cap">Página nocturna propuesta: la salida es la palabra "Día" en la línea de la cabecera, la que de día ocupa la palabra de la prueba y que de noche está vacía (documento 13 §4.3 y §5.1; etiqueta de VoiceOver con la cadena ax.accion.volver.dia ya existente). El nombre deja de ser botón. Coste S.</div></div>
 </div>
 
 <h2>3. Noche: una salida que se ve</h2>
@@ -139,7 +139,7 @@ svg text{font:12px -apple-system,Helvetica,sans-serif;fill:#ddd}
 <div class="r" style="margin-top:12px"><span><b>Viento</b> <span class="sub">· entre árboles</span></span></div><div class="lvl"></div>
 <div class="r" style="margin-top:12px"><span><b>Océano</b> <span class="sub">· oleaje lento</span></span><span class="v" style="font-variant:small-caps">pro</span></div><div class="lvl"></div>
 <div class="bar hl" style="background:var(--negro)"><span></span><div class="disc"></div><span>Noche</span></div>
-</div></div><div class="cap">Capas: negro, cuenta en el título, sin "Mezclas" en la barra. La primera fila en silencio de una instalación nueva dice "desliza →" en el lugar del valor hasta el primer arrastre (texto fijo, no tip; solo de día). Coste M.</div></div>
+</div></div><div class="cap">Capas: cuenta en el título, sin "Mezclas" ni Disco en la barra; el fondo negro de esta maqueta y "Cerrar" son decisiones del dueño (D-31, C-30 y AGENTS §5.9 la dejaron sobre hoja; D-29 y 03 §4.10 sin control de cierre). La primera fila en silencio de una instalación nueva dice "desliza →" en el lugar del valor hasta el primer arrastre (texto fijo, no tip; solo de día). Coste M.</div></div>
 <div><div class="phone"><div class="sheet"><div class="grab"></div>
 <div class="title" style="display:flex;justify-content:space-between"><span>Mezclas</span><span class="hl" style="font-weight:400;font-size:13px;color:var(--texto2)">Cerrar</span></div><div class="hr"></div>
 <div class="sec">tuyas</div>
@@ -150,7 +150,7 @@ svg text{font:12px -apple-system,Helvetica,sans-serif;fill:#ddd}
 <div class="r" style="min-height:48px"><span><b>Marrón y hoguera</b><br><span class="sub">marrón 40 · hoguera 30 · hoguera es Pro</span></span></div><div class="hr"></div>
 <div class="r" style="min-height:48px"><span><b>Pared</b><br><span class="sub">marrón 40 · lluvia 30 · viento 30</span></span></div><div class="hr"></div>
 <div class="bar"><span></span><div class="disc"></div><span>Noche</span></div>
-</div></div><div class="cap">Mezclas: sin la fila "Ajustes"; la mezcla viva lleva "Guardar…" como valor visible (hoy solo en el menú de pulsación larga, MixesSheet.swift:275). "Cerrar" en la cabecera exige revisar 03 §4.10 (decisión del dueño). Coste S.</div></div>
+</div></div><div class="cap">Mezclas: sin la fila "Ajustes"; la mezcla viva lleva "Guardar…" como valor visible (hoy solo en el menú de pulsación larga, MixesSheet.swift:275). "Cerrar" en la cabecera exige revisar 03 §4.10 y reabre D-29 (decisión del dueño); la barra pierde el Disco. Coste S.</div></div>
 </div>
 
 <h2>5. Resumen de costes</h2>

@@ -218,9 +218,10 @@ function veilAfter(y,o={}){
 // Tope de luminancia (lenguaje §5): ningún píxel tras velo supera Y 0,28. Se garantiza por construcción:
 // la capa de luz de la masa se pinta a alfa k = 0,28 / (Y_luz · (1 − velo_centro)).
 const Y_CAP=0.28;
-// Las pinceladas de luz se pintan a alfa 0,55 a 0,95 y rara vez se solapan del todo, así que el pico real queda por debajo del tope
-// teórico; el factor 1,35 lo acerca y la medida sobre el render (pipeline.py) comprueba que ningún pico pasa de 0,28.
-function lightAlpha(pal,dusk){const y=lum(pal.c[0]);const v=veilAfter(HZ-30,{dusk:0});return clamp(1.35*Y_CAP/(y*(1-v)),0,1)*(1-.6*dusk);}
+// Una sola fórmula, la de paleta2.md y del documento 13 §2.3: k = 0,28 / (Y_luz · 0,70). El factor 1,35 que llevaba antes para
+// compensar el solape incompleto de los trazos se retiró en la corrección del 06-12-2026: con él el pico solo quedaba bajo 0,28 por azar
+// de la semilla. El pico real se mide sobre el render, no se supone.
+function lightAlpha(pal,dusk){const y=lum(pal.c[0]);return clamp(Y_CAP/(y*0.70),0,1)*(1-.6*dusk);}
 
 // --- primitivas nuevas ---
 // listón plano (veladura): sin empaste, para la atmósfera
@@ -374,11 +375,11 @@ const MOTIF2={
   // nube: veladuras muy oscuras, largas, lejos de la grieta
   for(let i=0;i<90;i++){const x=R()*W,y=G.top+R()*(G.hz-G.top-6);const d=Math.abs(x-mid.x)/(W*.5);if(R()>.2+d*.8)continue;
     ribbonFlat(ctxs.seca,strokeNoise(x,y,(R()-.5)*.25,100+R()*120,6,R,.1),30+R()*36,R()<.6?c[4]:c[3],.16);}
-  const v=ctxs.viva;v.lineJoin="miter";v.lineCap="round";
-  v.lineWidth=7;v.strokeStyle=rgba(c[1],.25);v.beginPath();v.moveTo(pts[0].x,pts[0].y);for(const p of pts)v.lineTo(p.x,p.y);v.stroke();
-  v.lineWidth=2.2;v.strokeStyle=rgba(c[0],.95);v.beginPath();v.moveTo(pts[0].x,pts[0].y);for(const p of pts)v.lineTo(p.x,p.y);v.stroke();
-  // una ramita, corta, fija
-  const b0=pts[2],b1={x:pts[2].x-side*26+(R()-.5)*8,y:pts[2].y+28};v.lineWidth=1.2;v.strokeStyle=rgba(c[0],.6);v.beginPath();v.moveTo(b0.x,b0.y);v.lineTo(b1.x,b1.y);v.stroke();
+  // corrección del 06-12-2026: sin polilínea clara de arriba al Horizonte (se leía "rayo" y suspendía la prueba de cinco segundos).
+  // El trueno es la masa de añil con un borde de nube que se aclara hacia el foco; si hay grieta, de 1 pt y dentro de la masa.
+  wash(ctxs.viva,R,c,G,focusField(mid.x,mid.y,60,30),70,.25,.14,.35);
+  const v=ctxs.viva;v.lineJoin="round";v.lineCap="round";
+  v.lineWidth=1;v.strokeStyle=rgba(c[1],.45);v.beginPath();v.moveTo(pts[2].x,pts[2].y);v.lineTo(pts[3].x,pts[3].y);v.lineTo(pts[4].x,pts[4].y);v.stroke();
  },
 
  arroyo(ctxs,R,pal,G,F,k){
@@ -587,7 +588,7 @@ setInterval(()=>{
   const t=(performance.now()-t0)/1000;const target=lvl.value/100;
   const rms=mov.checked?clamp(target+.12*Math.sin(t/2.3)+.05*Math.sin(t/.7),0,1):target;
   smooth+=(rms-smooth)*(1-Math.exp(-0.05/1.5));
-  const drift=mov.checked?(1-Math.cos(2*Math.PI*t/90))/2:0;
+  const drift=0; // la deriva de 90 s se retiró (documento 13 §2.6): ninguna animación infinita de periodo fijo
   document.querySelectorAll("figure").forEach(fig=>{
     const after=fig.dataset.mode==="after";const viva=fig.querySelector(".viva"),atmB=fig.querySelector(".atmB"),lienzo=fig.querySelector(".lienzo");
     if(!viva)return;
